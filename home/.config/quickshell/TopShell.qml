@@ -117,6 +117,8 @@ Scope {
         function calendar(): void { ShellState.togglePanel("calendar"); }
         // How the laptop screen and a TV / monitor share the picture (Mod+P).
         function display(): void { ShellState.togglePanel("display"); }
+        // Every window fully opaque, or back to the glass (the Control Centre's "Sem transparência").
+        function opaque(): void { Config.opaque = !Config.opaque; }
         // The blinking dot beside the clock (ShellState.notchDot): a colour,
         // and a shell command to run when it is clicked ("" = none).
         function dot(color: string, cmd: string): void {

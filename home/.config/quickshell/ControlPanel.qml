@@ -197,7 +197,9 @@ Item {
                         QuickToggle { icon: BluetoothState.btIcon; tip: "Bluetooth"; on: BluetoothState.btOn; onActivated: ShellState.togglePanel("bluetooth") }
                         QuickToggle { icon: Icons.moon; tip: "Luz noturna"; on: NightLight.nightLight; onActivated: NightLight.toggleNightLight() }
                         QuickToggle { icon: Icons.coffee; tip: "Cafeína"; on: Caffeine.caffeine; onActivated: Caffeine.caffeine = !Caffeine.caffeine }
-                        QuickToggle { icon: Icons.gamepad; tip: "Modo jogo"; on: GameMode.gameMode; onActivated: GameMode.toggleGameMode() }
+                        // No game mode switch here: it turns itself on with a Steam game
+                        // (GameMode.qml); the bar's game item still turns it off by hand.
+                        QuickToggle { icon: "󰗘"; tip: "Sem transparência"; on: Config.opaque; onActivated: Config.opaque = !Config.opaque }
                     }
 
                     MiniCalendar {
