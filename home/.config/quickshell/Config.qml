@@ -31,6 +31,8 @@ Singleton {
     property alias gameAuto: opts.gameAuto
     // Notices stay quiet while you play (NotificationCenter.quietForGame).
     property alias gameDnd: opts.gameDnd
+    // MangoHud in every Steam game's launch options (glasstty/scripts/steam-mangohud.py).
+    property alias gameMangohud: opts.gameMangohud
     // Terminal extras (Settings › System › Terminal), all off by default:
     // glasstty's prompt, eza/bat/zoxide/fzf, the fastfetch greeting and kitty's
     // notice when a long command ends. Bash and kitty cannot read this JSON,
@@ -531,6 +533,7 @@ Singleton {
             property bool batteryAllowIdle: true
             property bool gameAuto: true
             property bool gameDnd: true
+            property bool gameMangohud: true
             property bool termPrompt: false
             property bool termTools: false
             property bool termFetch: false

@@ -223,6 +223,8 @@ var en = {
     "Un resumen compacto del sistema en cada ventana nueva de kitty.": "A compact system summary in every new kitty window.",
     "Avisar cuando termina un comando largo": "Notify when a long command ends",
     "Un comando de 15 s o más que termina con kitty en segundo plano manda un aviso que sale del notch. Solo en ventanas de kitty abiertas después.": "A command of 15 s or more that ends with kitty in the background sends a notice out of the notch. Only in kitty windows opened afterwards.",
+    "FPS en todos los juegos": "FPS in every game",
+    "Pone MangoHud en las opciones de lanzamiento de los juegos de Steam que no tienen ninguna, para que los juegos OpenGL también muestren FPS. Solo con Steam cerrado; un juego con opciones propias no se toca.": "Adds MangoHud to the launch options of Steam games that have none, so OpenGL games show fps too. Only with Steam closed; a game with its own options is left alone.",
     "Conectado": "Connected",
     "Conectado · Empresa": "Connected · Enterprise",
     "Conectado · {0} %": "Connected · {0} %",

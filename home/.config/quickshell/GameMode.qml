@@ -101,7 +101,29 @@ Singleton {
     }
     Connections {
         target: ToplevelManager.toplevels
-        function onValuesChanged() { steamCheckDelay.restart(); }
+        function onValuesChanged() { steamCheckDelay.restart(); root.watchSteamWindows(); }
+    }
+
+    // ───── MangoHud on every game, OpenGL ones too ─────
+    // glasstty/scripts/steam-mangohud.py puts MangoHud in the launch options
+    // of games that have none, so OpenGL games report fps too. It only works
+    // with Steam closed (Steam rewrites its config on exit): niri runs it at
+    // login, and this runs it again a little after Steam's last window goes.
+    // The script itself checks the setting and whether Steam is still running.
+    property bool steamWindows: false
+    function watchSteamWindows() {
+        const ts = ToplevelManager.toplevels.values;
+        let any = false;
+        for (let i = 0; i < ts.length; i++)
+            if (ts[i] && ts[i].appId === "steam") { any = true; break; }
+        if (root.steamWindows && !any) mangoAfterSteam.restart();
+        root.steamWindows = any;
+    }
+    Timer {
+        id: mangoAfterSteam
+        interval: 20000
+        onTriggered: if (Config.gameMangohud)
+            Quickshell.execDetached([ShellState.home + "/.config/glasstty/scripts/steam-mangohud.py"])
     }
     // a game's window can open a moment before / close a moment after reaper
     Timer { id: steamCheckDelay; interval: 1500; onTriggered: if (!steamCheck.running) steamCheck.running = true }

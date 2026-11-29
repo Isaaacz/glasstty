@@ -115,6 +115,9 @@ spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 spawn-sh-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 spawn-sh-at-startup "python3 ~/.config/quickshell/scripts/bt-agent.py"
+// MangoHud in new Steam games' launch options, so game mode gets fps from
+// OpenGL games too; Steam is still closed at login (steam-mangohud.py).
+spawn-sh-at-startup "~/.config/glasstty/scripts/steam-mangohud.py"
 // Idle: the screen fades to dark from 4:40 (IdleDim.qml), locks at 5 min,
 // turns off at 10; any input during the fade cancels it. Lock before sleep.
 // The lock is the shell's (thyx look); lock.sh falls back to swaylock.

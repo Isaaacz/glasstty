@@ -133,6 +133,14 @@ Flickable {
                 }
             }
             SettingsControls.Row_ {
+                label: I18n.tr("FPS en todos los juegos")
+                hint: I18n.tr("Pone MangoHud en las opciones de lanzamiento de los juegos de Steam que no tienen ninguna, para que los juegos OpenGL también muestren FPS. Solo con Steam cerrado; un juego con opciones propias no se toca.")
+                SettingsControls.Switch_ {
+                    checked: Config.gameMangohud
+                    onToggled: function(v) { Config.gameMangohud = v; Config.save(); }
+                }
+            }
+            SettingsControls.Row_ {
                 shown: SystemStats.batt >= 0
                 label: I18n.tr("Permitir reposo con batería")
                 hint: I18n.tr("Quita Cafeína al desenchufar: deja atenuar, bloquear, apagar la pantalla y suspender según tus tiempos de inactividad. Al enchufar restaura Cafeína. Puedes encenderla manualmente en el notch.")
