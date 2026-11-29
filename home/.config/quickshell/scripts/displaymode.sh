@@ -69,9 +69,12 @@ case "$1" in
     mirror)
         niri msg output "$int" on
         niri msg output "$ext" on
-        # both pinned: left on auto, niri would just set the laptop beside it again
+        # both pinned: left on auto, niri would just set the laptop beside it again.
+        # Far enough to leave a gap, but X11 coordinates stop at 32767: at 100000
+        # XWayland's desktop overflowed and X11 apps (Steam) stopped showing
+        # their windows (2026-11-29).
         niri msg output "$int" position set 0 0
-        niri msg output "$ext" position set 100000 0
+        niri msg output "$ext" position set 16000 0
         if ! mirroring; then
             setsid -f wl-mirror --fullscreen-output "$ext" "$int" >/dev/null 2>&1
             sleep 0.6
