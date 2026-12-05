@@ -59,6 +59,8 @@ xwayland-satellite
 kitty
 nautilus
 fastfetch
+# screen mirroring from the display menu (Super+P)
+wl-mirror
 # --- the shell (glasstty/shell/glasstty.bash): each is optional
 eza
 bat

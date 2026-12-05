@@ -8,10 +8,13 @@
   into the repo, copy it out first, or the pull removes it:
   `cp --remove-destination "$(readlink -f ~/.config/quickshell-rice.json)" ~/.config/quickshell-rice.json`.
   A fresh install gets it created with the defaults on first start.
+  [docs/UPDATING.md](docs/UPDATING.md) has the whole update and rollback path.
 - Machine-specific niri rules go in `~/.config/niri/local.kdl`, which
   `config.kdl` includes last; nothing there touches the repo.
+- New packages: `wl-mirror` (screen mirroring) and, optional for the terminal
+  extras, `eza`, `bat`, `zoxide`, `fzf`. Re-run `./install-niri.sh`.
 
-**New**
+**Added**
 - **Cards from the notch:** `notch ok|warn|fail|info` shows a coloured card
   from the notch, with buttons that answer back to a script (`--yes`/`--no`),
   a click action (`--open`), `notch run` for a command's result and duration,
@@ -19,25 +22,79 @@
   (`notch hook claude`, with Claude's icon when the Claude app is installed);
   `--icon` gives any card its own icon. Inspired by jrnxf/drip.
 - **Notifications drop out of the notch:** every notification is its own
-  pill-shaped card that falls out of the notch; up to three stack below it
-  and the rest wait in a counter. A ring shows the time left, hovering stops
-  it, a right click puts the card away. A new tab in Settings › Appearance,
-  **Pop-ups**, with a live preview, sets their height, width, distance from the notch, background (notch,
-  black or theme) and opacity, colours by kind, duration, hover pause, the
-  ring, how many at once, the detail line and the animation, with a button
-  that shows an example and one that puts them back to the defaults (kept
-  with Apply, like the rest of Appearance); it also switches back to the
-  notch stretching.
-
+  pill-shaped card; up to three stack below the notch and the rest wait in a
+  counter. A ring shows the time left, hovering stops it, a right click puts
+  the card away. Settings › Appearance › **Pop-ups** (live preview) sets their
+  size, distance, background, colours by kind, duration, ring, how many at
+  once and the animation, or switches back to the notch stretching.
 - **Your bar, your order:** Appearance › Bar has an editor to drag the bar's
-  modules (logo, workspaces, app name, a new date, game mode, battery)
+  modules (logo, workspaces, app name, date, game mode, devices, battery)
   between left, right and hidden, and along a row to reorder them.
-- **Workspace styles:** the liquid dots, numbers, roman numerals, pills, or
-  the icon of the app focused on each workspace.
+- **Workspace styles:** liquid dots, numbers, roman numerals, pills, or the
+  icon of the app focused on each workspace.
+- **Display menu (`Super+P`):** laptop only, extend, mirror or external only,
+  from the notch. Mirroring uses `wl-mirror` and keeps the pointer on the
+  laptop screen.
+- **Devices:** plugging or unplugging a USB or Bluetooth device shows a card
+  in the notch; a bar module shows the battery of connected devices that
+  report one.
+- **Game mode, grown up:** it turns itself on when a Steam game starts and off
+  when it ends; a performance overlay over the game (`Super+Shift+G`: fps with
+  the last minute, frame time, CPU/GPU load and temperature, VRAM, RAM);
+  notices stay quiet while you play (critical ones still show); a summary card
+  when the game closes (time, average and minimum fps, peak temperature,
+  notices missed); the game's name in the bar; a warning over the game at
+  90 °C. OpenGL games report fps too: `steam-mangohud.py` adds MangoHud to the
+  launch options of games that have none, only while Steam is closed, with
+  backups ([docs/modo-jogo.md](docs/modo-jogo.md)).
+- **Power profile card:** changing the profile from outside glasstty (a
+  laptop's performance key, GNOME) shows it in the notch, following every step
+  of the firmware's own profile.
+- **"No transparency" quick toggle** in the Control Centre: every window fully
+  opaque until you switch it back (kitty too); `qs ipc call notch opaque`.
+- **Control Centre profile:** your picture as big as the album cover, greeting,
+  uptime and kernel; the notifications fold into a strip that opens smoothly.
+- **Terminal extras**, all off by default (Settings › System › Terminal): a
+  prompt with git status and command time in the wallpaper's colours,
+  eza/bat/zoxide/fzf, a compact fastfetch greeting, and a notch card when a
+  long command ends with kitty in the background.
+- **Control Centre extras:** `~/.local/share/glasstty/extras/*.qml` add pages
+  to the System page; `qs ipc call notch extra NAME` opens one.
+- **Notch dot:** `qs ipc call notch dot COLOUR COMMAND` lights a blinking dot by
+  the clock for a background job; clicking it runs COMMAND.
+- **Launcher goes to open windows:** picking an app that is already running
+  focuses its window instead of starting it again.
+
+**Changed**
+- **The login matches the lock screen:** clock position, size, weight, colour
+  and font, date, message, name, power buttons, password character and field
+  style now reach the SDDM login too, updated as you change them.
+- The game mode button left the Control Centre (it is automatic now); the bar
+  item still turns it off by hand.
+- ShellState was split into singletons (launcher, media, audio, system,
+  network, notifications, Bluetooth pairing…), with no change in behaviour.
+- `quickshell-rice.json` is your own file, not the repo's (see the heads-up).
 
 **Fixed**
 - Open GTK apps recolour with the wallpaper when the GTK theme setting is
   Adwaita (Fedora's default).
+- A watchdog restarts the shell when its IPC wedges on "Not ready", which
+  silently broke idle dimming and locking.
+- Mirroring no longer hides X11 windows (Steam): the external screen is moved
+  within X11's coordinate range.
+
+**Removed**
+- The installer no longer links `quickshell-rice.json` from the repo.
+
+**Tests**
+- CI lints and loads every QML file headless (`tests/qml-check.sh`), and checks
+  that the keybinding table in this README exists in `config.kdl`
+  (`tests/check-keybinds.sh`).
+
+**Known issues**
+- The lock screen's card and photo, music and battery do not reach the login.
+- MangoHud as a launch option can break a rare game; put its appid in the
+  script's `SKIP` list or give the game a launch option of your own.
 
 ## v1.1.0 — 2026-11-23
 

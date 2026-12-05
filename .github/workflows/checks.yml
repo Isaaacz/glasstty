@@ -30,6 +30,9 @@ jobs:
       - name: IPC watchdog against stand-ins
         run: tests/ipc-watchdog-test.sh
 
+      - name: README keybindings exist in config.kdl
+        run: tests/check-keybinds.sh
+
       - name: Python syntax
         run: |
           { git ls-files '*.py'

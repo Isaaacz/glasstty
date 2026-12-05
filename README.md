@@ -14,7 +14,7 @@ everything is set from its own Settings window, with live previews.
 
 [![checks](https://github.com/Isaaacz/glasstty/actions/workflows/checks.yml/badge.svg)](https://github.com/Isaaacz/glasstty/actions/workflows/checks.yml)
 
-[Changelog](CHANGELOG.md) · [Technical details (pt-BR)](docs/DETALHES.md)
+[Changelog](CHANGELOG.md) · [Updating and rollback](docs/UPDATING.md) · [Technical details (pt-BR)](docs/DETALHES.md)
 
 <img src="docs/assets/hero.webp" alt="glasstty: Files and a terminal, translucent, tinted by the wallpaper" width="100%">
 
@@ -40,15 +40,18 @@ VS Code, the login and the lock screen. No app has to be reopened.
 ## Features
 
 - **Notch shell (Quickshell):** clock, media with a cava visualiser, notifications, OSDs, launcher (`Ctrl+Space`), workspace map.
-- **Control Centre (`Super+D`):** quick toggles, player, calendar, a wallpaper grid, system gauges, colours and a page to save and switch whole looks ("rices").
+- **Control Centre (`Super+D`):** quick toggles (incl. one that makes every window opaque), player, calendar, your profile with the notifications folded under it, a wallpaper grid, system gauges, colours and a page to save and switch whole looks ("rices").
 - **Palettes per wallpaper:** each wallpaper offers several palettes (vivid, soft, from one part of the picture, complementary, light…); click any colour to change it. The choice is remembered for that wallpaper.
 - **Glass:** every window is slightly translucent with the wallpaper blurred behind it; the terminal and GTK apps use real translucent backgrounds with sharp text. Steam games open fullscreen and stay fully opaque.
 - **Live theming:** pywal palette pushed to GTK 3/4 (incl. libadwaita), Qt, kitty, Spotify (Catppuccin layout via spicetify), VS Code and the folder icons, all without restarting apps.
-- **Login and lock:** SDDM with the [thyx](https://github.com/rccyx/thyx) theme and a matching lock screen, both following the wallpaper. Twelve layout styles (some inspired by [qylock](https://github.com/Darkkal44/qylock)) and options for the clock, password, blur and more, with a live preview; blur, side, height and clock format reach the login too. When idle, the screen fades to dark for 20 s before it locks. Low battery warns at 20, 10 and 5 %.
+- **Login and lock:** SDDM with the [thyx](https://github.com/rccyx/thyx) theme and a matching lock screen, both following the wallpaper. Twelve layout styles (some inspired by [qylock](https://github.com/Darkkal44/qylock)) and options for the clock, password, blur and more, with a live preview; the login draws the same face as the lock screen. When idle, the screen fades to dark for 20 s before it locks. Low battery warns at 20, 10 and 5 %.
 - **Settings:** window effects (transparency, blur, gaps, border, shadow, animations), notch, bar and lock screen. Appearance changes show live and are kept with *Apply*, or undone with *Discard*.
 - **Exit screen (`Super+Shift+E`):** a full-screen, blurred goodbye with lock, suspend, log out, restart and shut down.
 - **Capture (`Print`, `Super+Shift+S`):** a GNOME-style capture screen — area, screen or window, photo or video.
-- **Game mode:** FPS, CPU and GPU in the bar while you play (MangoHud), the performance profile, and no glass behind games.
+- **Game mode:** turns itself on with a Steam game: the game's name, FPS, CPU and GPU in the bar (MangoHud, OpenGL games too), an overlay over the game (`Super+Shift+G`), notices kept quiet, a summary when you quit, the performance profile and no glass behind games. See [docs/modo-jogo.md](docs/modo-jogo.md).
+- **Displays (`Super+P`):** laptop only, extend, mirror or external only, from the notch.
+- **Devices:** a card when you plug in a USB or Bluetooth device, and the battery of connected ones in the bar. Power profile changes (a laptop's performance key) show in the notch too.
+- **Terminal extras (opt-in):** a git-aware prompt in the wallpaper's colours, eza/bat/zoxide/fzf, a fastfetch greeting and a card when a long command ends; Settings › System › Terminal.
 - **Rices:** `rice salvar NAME` / `rice usar NAME` store and switch complete looks (shell settings, icons, login layout, wallpaper) as git branches.
 - **GNOME stays untouched:** everything is scoped to the niri session; GNOME keeps its own theme and settings.
 
@@ -119,6 +122,9 @@ when Claude needs you or finishes, and clicking it brings its terminal back.
 | Keys | Action |
 |---|---|
 | `Super+D` | Control Centre |
+| `Super+P` | Displays: laptop only, extend, mirror, external only |
+| `Super+Shift+G` | Performance overlay over the game |
+| `Super+B` | Hide / show the bar |
 | `Ctrl+Space` | Launcher |
 | `Super+W` | Wallpaper picker |
 | `Super+T` / `Super+E` | Terminal (kitty) / Files |
@@ -136,6 +142,9 @@ when Claude needs you or finishes, and clicking it brings its terminal back.
 | `Super+Shift+S` / `Print` | Capture screen: area, screen or window, photo or video (GNOME-style) |
 | `Super+,` | Shell settings |
 | `Super+K` | Every shortcut, read live from `config.kdl` |
+
+`home/.config/niri/config.kdl` is the source of truth: `Super+K` lists every
+bind from it, and CI checks that each key in this table exists there.
 
 ## Requirements
 
@@ -181,6 +190,7 @@ packages really installed before going on, and keeps a log in
 - `./uninstall-niri.sh` removes only what is glasstty's (links into the repo,
   unchanged copies, files the shell generated) and puts your backups back;
   a copy you edited is kept. It also takes `--dry-run`.
+- To update or go back to an earlier version, see [docs/UPDATING.md](docs/UPDATING.md).
 - `tests/verify-install.sh` checks an install without changing anything; see
   [docs/TESTING.md](docs/TESTING.md) for the test steps.
 
@@ -194,9 +204,10 @@ VS Code theming.
 - `satty` (editing a screenshot from its notification) and `hyprpicker` are
   not in Fedora 45: install them yourself if you want them. The capture
   screen works without either.
-- The lock screen's card, photo, fonts and colours apply to the lock screen
-  only; the login (SDDM/thyx) follows the blur, darkening, password side,
-  heights and clock format.
+- The lock screen's card and photo, music and battery apply to the lock
+  screen only; everything else reaches the login (SDDM/thyx) too.
+- Screen mirroring is a copy in a window (`wl-mirror`): niri has no mirroring
+  of its own yet.
 - Spotify theming needs the Spotify **Flatpak installed for your user** and
   [spicetify](https://spicetify.app) (see [docs/DETALHES.md](docs/DETALHES.md)).
 - The installer has not been tried on an account with a heavily customised
