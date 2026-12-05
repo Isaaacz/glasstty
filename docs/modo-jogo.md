@@ -37,6 +37,9 @@ flatpak override --user com.valvesoftware.Steam \
   janela da Steam fecha. Para tirar um jogo, dê a ele qualquer opção sua (`%command%` basta);
   para desligar tudo, Ajustes › Sistema › "FPS em todos os jogos". Para ver o que ele faria:
   `~/.config/glasstty/scripts/steam-mangohud.py --dry-run`.
+- Se algum jogo quebrar com o MangoHud, ponha o appid dele na lista `SKIP` do próprio script
+  (ou dê a ele `%command%`): o script nunca põe a opção nesses jogos e tira a que ele mesmo
+  tinha posto. Hoje a lista está vazia.
 - **Não** coloque o `LD_PRELOAD` do shim como variável global no override: ele trava o
   `steam-runtime-launch-client` a 100% de CPU e nenhum jogo abre (testado em 22/11/2026).
 - A Steam e o `steamwebhelper` estão na lista de exceções embutida do MangoHud e não são afetados.

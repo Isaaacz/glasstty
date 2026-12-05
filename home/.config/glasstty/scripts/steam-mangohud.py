@@ -39,6 +39,13 @@ ROOTS = [
     (f"{HOME}/.local/share/Steam", "mangohud"),
     (f"{HOME}/.steam/steam", "mangohud"),
 ]
+# Games MangoHud breaks. The option is never added to them, and if it is there
+# exactly as this script writes it (added before the game was listed), it is
+# taken out again; an option of your own is still never touched.
+# Empty: add "appid": "name" for a game that misbehaves with MangoHud.
+SKIP = {
+    # "appid": "name",
+}
 TOOL_NAME = re.compile(r"^(Proton|Steam Linux Runtime|Steamworks Common Redistributables|Steam\b)", re.I)
 
 # ───────────── Valve's text KeyValues: parse and write back ─────────────
@@ -164,17 +171,29 @@ def main():
             if store is None:
                 continue
             apps = child(child(child(child(store, "Software", True), "Valve", True), "Steam", True), "apps", True)
-            added = []
+            added, removed = [], []
             for appid, name in sorted(games.items(), key=lambda x: x[1].lower()):
+                if appid in SKIP:
+                    app = child(apps, appid)
+                    if app is not None:
+                        mine = [p for p in app if p[0].lower() == "launchoptions" and p[1] == option]
+                        for p in mine:
+                            app.remove(p)
+                        if mine:
+                            removed.append(name)
+                    continue
                 app = child(apps, appid, create=True)
                 if any(k.lower() == "launchoptions" for k, _ in app):
                     continue
                 app.append(["LaunchOptions", option])
                 added.append(name)
-            if not added:
-                print(f"{cfg}: every game already has launch options")
+            if not added and not removed:
+                print(f"{cfg}: nothing to change")
                 continue
-            print(f"{cfg}: {'would add' if dry else 'added'} MangoHud to: " + ", ".join(added))
+            if added:
+                print(f"{cfg}: {'would add' if dry else 'added'} MangoHud to: " + ", ".join(added))
+            if removed:
+                print(f"{cfg}: {'would take' if dry else 'took'} MangoHud off (it breaks them): " + ", ".join(removed))
             if dry:
                 continue
             stamp = time.strftime("%Y%m%d-%H%M%S")
