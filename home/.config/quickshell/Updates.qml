@@ -4,13 +4,6 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
-import Quickshell.Networking
-import Quickshell.Bluetooth
-import Quickshell.Services.Mpris
-import Quickshell.Services.Notifications
-import Quickshell.Services.Pipewire
-import Quickshell.Services.UPower
 import QtQuick
 
 Singleton {
@@ -34,7 +27,7 @@ Singleton {
     // if qs dies in the worst possible way, the most that can be left loose is
     // a checkupdates that closes by itself (the script already launches it with
     // timeout 60), not an immortal loop.
-    property string pacman: ""
+    property string updates: ""
     // The script already computes these two and until now they were thrown
     // away: the tooltip carries the long count and the time of the last sync
     // ("3 actualizaciones disponibles · repos sincronizados a las 18:40", i.e.
@@ -42,13 +35,13 @@ Singleton {
     // of number it is -- "updates", "none" or "error" -- without having to guess
     // it from the text. Both arrive already translated by lang.sh, so they do
     // not go through I18n.tr.
-    property string pacmanTip: ""
-    property string pacmanClass: ""
+    property string updatesTip: ""
+    property string updatesClass: ""
     // A forced update is running (right-click): the satellite bubble shows it.
-    readonly property bool updating: pacmanProc.running && pacmanProc.forceSync
+    readonly property bool updating: updatesProc.running && updatesProc.forceSync
 
     Process {
-        id: pacmanProc
+        id: updatesProc
         // true = right-click: invalidates the timestamp and forces a sync.
         property bool forceSync: false
         command: forceSync
@@ -58,9 +51,9 @@ Singleton {
             onRead: function (line) {
                 try {
                     const j = JSON.parse(line);
-                    root.pacman = String(j.text || "");
-                    root.pacmanTip = String(j.tooltip || "");
-                    root.pacmanClass = String(j.class || "");
+                    root.updates = String(j.text || "");
+                    root.updatesTip = String(j.tooltip || "");
+                    root.updatesClass = String(j.class || "");
                 } catch (e) {}
             }
         }
@@ -71,11 +64,11 @@ Singleton {
         running: true
         repeat: true
         triggeredOnStart: true   // like the old loop: query right away at start-up
-        onTriggered: if (!pacmanProc.running) pacmanProc.running = true
+        onTriggered: if (!updatesProc.running) updatesProc.running = true
     }
-    function pacmanRefresh() {
-        if (pacmanProc.running) return;
-        pacmanProc.forceSync = true;
-        pacmanProc.running = true;
+    function updatesRefresh() {
+        if (updatesProc.running) return;
+        updatesProc.forceSync = true;
+        updatesProc.running = true;
     }
 }

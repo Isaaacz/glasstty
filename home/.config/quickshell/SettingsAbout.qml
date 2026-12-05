@@ -44,7 +44,7 @@ Flickable {
                                           if(d>0) printf "%d d %d h %d min", d, h, m;
                                           else if(h>0) printf "%d h %d min", h, m;
                                           else printf "%d min", m}' /proc/uptime)"
-            printf 'pkgs\\t%s\\n'   "$(pacman -Qq 2>/dev/null | wc -l) ${I18n.tr("paquetes")}"
+            printf 'pkgs\\t%s\\n'   "$({ rpm -qa 2>/dev/null || pacman -Qq 2>/dev/null; } | wc -l) ${I18n.tr("paquetes")}"
             [ -r "$HOME/.config/motion-language.md" ] && printf 'motion\\t1\\n'
         `]
         stdout: SplitParser {

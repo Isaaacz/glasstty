@@ -31,7 +31,7 @@ Item {
     id: tile
 
     // ─── data ───
-    property var client: null       // object from `hyprctl clients` (lastIpcObject)
+    property var client: null       // a window from Compositor.toplevels (its lastIpcObject)
     property var toplevel: null     // Wayland Toplevel, the thumbnail's source
     property var mon: null          // the monitor's lastIpcObject
     property real sc: 0.14          // scale desktop -> cell

@@ -6,13 +6,8 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import Quickshell.Networking
 import Quickshell.Bluetooth
-import Quickshell.Services.Mpris
-import Quickshell.Services.Notifications
-import Quickshell.Services.Pipewire
-import Quickshell.Services.UPower
 import QtQuick
 
 Singleton {
@@ -270,10 +265,10 @@ Singleton {
           desc: I18n.tr("Historial de copiado"),
           keys: "clipboard cliphist copiar pegar historial copy paste history" },
         { kind: "cmd", id: "lock", icon: Icons.lock, name: I18n.tr("Bloquear pantalla"),
-          desc: "hyprlock",
+          desc: I18n.tr("Bloquea la sesión"),
           keys: "lock bloquear candado lock screen padlock" },
         { kind: "cmd", id: "night", icon: Icons.moon, name: I18n.tr("Luz nocturna"),
-          desc: "Alternar a luz noturna (wlsunset)",
+          desc: I18n.tr("Alternar la luz nocturna (wlsunset)"),
           keys: "night light nocturna noturna calida azul wlsunset warm blue filter" },
         { kind: "cmd", id: "shot", icon: Icons.screenshot, name: I18n.tr("Captura + anotar"),
           desc: I18n.tr("Recorte y edición"),

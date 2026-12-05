@@ -105,16 +105,19 @@ proposta, o risco da mudança e como validar.
 
 ### Baixo
 
-**B1. Restos do Hyprland e do Arch**
+**B1. Restos do Hyprland e do Arch** ✅ corrigido o que aparecia na tela; os comentários históricos ficam
 - Onde: **109 menções a Hyprland em 23 arquivos** (comentários e nomes como
   a nota sobre `HyprlandFocusGrab`) e as propriedades `pacman`,
   `pacmanTip` e `pacmanClass` no `Updates.qml`, que hoje contam
   atualizações do **dnf** e do Flatpak.
-- Impacto: confunde quem lê o código pela primeira vez.
+- Impacto: confunde quem lê o código pela primeira vez. Ao corrigir, apareceram
+  três restos visíveis: **Ajustes › Sobre contava os pacotes com `pacman`**
+  (0 no Fedora; agora usa o `rpm`), a descrição "hyprlock" de "Bloquear tela"
+  no lançador e a dica da luz noturna citando `hyprsunset` (é o `wlsunset`).
 - Proposta: renomear para `updates*` e limpar os comentários que descrevem
   um ambiente que o projeto não suporta mais. Risco: baixo.
 
-**B2. Imports que sobraram da divisão do `ShellState`**
+**B2. Imports que sobraram da divisão do `ShellState`** ✅ corrigido (114 imports em 17 arquivos)
 - Onde: `NotificationCenter.qml` e `Media.qml` importam `Networking`,
   `Bluetooth`, `Pipewire` e `UPower` sem usar nenhum deles.
 - Proposta: tirar os imports sem uso de todos os singletons divididos.

@@ -49,7 +49,7 @@ Flickable {
 
             SettingsControls.Row_ {
                 label: I18n.tr("Luz nocturna")
-                hint: I18n.tr("Baja la temperatura de color a 4000 K con hyprsunset. Súper+Shift+N hace lo mismo.")
+                hint: I18n.tr("Baja la temperatura de color a 4000 K con wlsunset. Súper+Shift+N hace lo mismo.")
                 SettingsControls.Switch_ {
                     checked: NightLight.nightLight
                     onToggled: NightLight.toggleNightLight()

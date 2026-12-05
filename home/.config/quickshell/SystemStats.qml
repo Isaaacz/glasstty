@@ -5,12 +5,6 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
-import Quickshell.Networking
-import Quickshell.Bluetooth
-import Quickshell.Services.Mpris
-import Quickshell.Services.Notifications
-import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import QtQuick
 
