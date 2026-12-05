@@ -969,6 +969,60 @@ Item {
         PowerPanel { anchors.fill: parent }
     }
 
+    // ─────────────── profile: the power profile changed from outside ───────────────
+    // The laptop's performance key (or GNOME, powerprofilesctl): which profile
+    // is on now, with three steps lit up to its level.
+    NotchLayer {
+        id: profLayer
+        anchors.fill: parent
+        active: root.mode === "profile"
+        // the firmware's step when the laptop has one (every press of its key
+        // shows, quiet included), else the daemon's profile
+        readonly property string p: Energy.shownProfile
+        readonly property var steps: Energy.firmware !== "" && Energy.firmwareSteps.length > 0
+            ? Energy.firmwareSteps : ["power-saver", "balanced", "performance"]
+        readonly property int level: Math.max(1, steps.indexOf(p) + 1)
+        readonly property bool fast: p === "performance"
+        readonly property bool saver: p === "power-saver" || p === "low-power"
+        readonly property color tone: fast ? Colors.warn : saver ? Colors.ok : Colors.accentInk
+
+        Row {
+            anchors.centerIn: parent
+            spacing: 12
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: profLayer.fast ? "󰓅" : profLayer.saver ? "󰌪" : profLayer.p === "quiet" ? "󰖔" : "󰾅"
+                color: profLayer.tone
+                font.family: Appearance.font
+                font.pixelSize: 20
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Energy.profileLabel(profLayer.p)
+                color: Colors.label
+                font.family: Appearance.fontUI
+                font.pixelSize: Appearance.fsM
+                font.weight: Font.Medium
+            }
+            Row {
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 4
+                Repeater {
+                    model: profLayer.steps.length
+                    Rectangle {
+                        required property int index
+                        anchors.bottom: parent.bottom
+                        width: 5
+                        height: 7 + index * 4
+                        radius: 2
+                        // no colour animation: a quick press showed the last step's colour
+                        color: index < profLayer.level ? profLayer.tone : Colors.fill1
+                    }
+                }
+            }
+        }
+    }
+
     // ─────────────── gamesum: the game you just closed ───────────────
     // How long you played and how it ran (GameMode.lastSession), and how many
     // notices waited quietly meanwhile.

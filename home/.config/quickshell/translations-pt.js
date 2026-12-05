@@ -213,6 +213,8 @@ var pt = {
     "Un comando de 15 s o más que termina con kitty en segundo plano manda un aviso que sale del notch. Solo en ventanas de kitty abiertas después.": "Um comando de 15 s ou mais que termine com o kitty em segundo plano manda um aviso que sai do notch. Só em janelas do kitty abertas depois.",
     "FPS en todos los juegos": "FPS em todos os jogos",
     "Pone MangoHud en las opciones de lanzamiento de los juegos de Steam que no tienen ninguna, para que los juegos OpenGL también muestren FPS. Solo con Steam cerrado; un juego con opciones propias no se toca.": "Coloca o MangoHud nas opções de inicialização dos jogos da Steam que não têm nenhuma, para os jogos OpenGL também mostrarem FPS. Só com a Steam fechada; um jogo com opções próprias não é mexido.",
+    "Silencioso": "Silencioso",
+    "Frío": "Frio",
     "Conectado": "Conectado",
     "Conectado · Empresa": "Conectado · Empresarial",
     "Conectado · {0} %": "Conectado · {0} %",
