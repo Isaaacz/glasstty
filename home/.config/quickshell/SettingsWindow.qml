@@ -582,7 +582,7 @@ Scope {
                             { id: "notch", label: "Notch" },
                             { id: "bar", label: I18n.tr("Barra") },
                             { id: "type", label: I18n.tr("Tipografía") },
-                            { id: "colors", label: "Cores" },
+                            { id: "colors", label: I18n.tr("Colores") },
                             { id: "effects", label: I18n.tr("Fondo y efectos") },
                             { id: "lock", label: I18n.tr("Bloqueo") },
                             { id: "notifs", label: I18n.tr("Avisos") }

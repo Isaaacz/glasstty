@@ -137,24 +137,24 @@ Flickable {
         SettingsControls.Card_ {
             id: cColors
             visible: visibleRows > 0 && (root.searching || root.tab === "colors")
-            title: "Cores"
+            title: I18n.tr("Colores")
 
             SettingsControls.Row_ {
-                label: "Origem das cores"
-                hint: "Do wallpaper: as cores saem da imagem (pywal), como sempre. Manual: você escolhe a cor de destaque e, se quiser, o fundo, e elas passam a valer para o desktop inteiro (barra, notch, bordas das janelas, tela de login e de bloqueio, apps GTK e terminal), em qualquer wallpaper."
+                label: I18n.tr("Origen de los colores")
+                hint: I18n.tr("Del fondo: los colores salen de la imagen (pywal), como siempre. Manual: eliges el color de acento y, si quieres, el fondo, y pasan a valer para todo el escritorio (barra, notch, bordes de las ventanas, inicio de sesión y bloqueo, apps GTK y terminal), con cualquier fondo.")
                 SettingsControls.Choice_ {
-                    options: ["Do wallpaper", "Manual"]
-                    current: AppearanceDraft.v.colorMode === "manual" ? "Manual" : "Do wallpaper"
+                    options: [I18n.tr("Del fondo"), I18n.tr("Manual")]
+                    current: AppearanceDraft.v.colorMode === "manual" ? I18n.tr("Manual") : I18n.tr("Del fondo")
                     onPicked: function (v) {
-                        AppearanceDraft.set("colorMode", (v === "Manual") ? "manual" : "wallpaper");
+                        AppearanceDraft.set("colorMode", (v === I18n.tr("Manual")) ? "manual" : "wallpaper");
                        
                     }
                 }
             }
 
             SettingsControls.Row_ {
-                label: "Cor de destaque"
-                hint: "Botões, seleção, a pílula das áreas de trabalho, as bordas das janelas, o botão de entrar no login. Clique numa amostra ou digite um código (#rrggbb) e Enter."
+                label: I18n.tr("Color de acento")
+                hint: I18n.tr("Botones, selección, la píldora de los escritorios, los bordes de las ventanas, el botón de entrar del inicio de sesión. Haz clic en una muestra o escribe un código (#rrggbb) y Enter.")
                 shown: AppearanceDraft.v.colorMode === "manual" || root.searching
                 ColumnLayout {
                     Layout.preferredWidth: 270
@@ -210,8 +210,8 @@ Flickable {
             }
 
             SettingsControls.Row_ {
-                label: "Fundo"
-                hint: "O tom dos painéis, do notch no modo tema, dos apps e do terminal. 'W' mantém o fundo que vem do wallpaper."
+                label: I18n.tr("Fondo")
+                hint: I18n.tr("El tono de los paneles, del notch en modo tema, de las apps y del terminal. 'W' mantiene el fondo que viene del fondo de pantalla.")
                 shown: AppearanceDraft.v.colorMode === "manual" || root.searching
                 Flow {
                     Layout.preferredWidth: 270

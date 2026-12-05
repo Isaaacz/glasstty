@@ -115,7 +115,7 @@ RowLayout {
         spacing: 8
 
         RowLayout {
-            Heading { text: "Rices salvos" }
+            Heading { text: I18n.tr("Rices guardados") }
             Item { Layout.fillWidth: true }
             Text {
                 text: page.busy
@@ -159,7 +159,7 @@ RowLayout {
             Text {
                 anchors.centerIn: parent
                 visible: page.rices.length === 0
-                text: "Nenhum rice salvo ainda"
+                text: I18n.tr("Todavía no hay rices guardados")
                 color: Colors.label3
                 font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS
             }
@@ -188,14 +188,14 @@ RowLayout {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: nome.text === "" && !nome.activeFocus
-                        text: "nome do novo rice"
+                        text: I18n.tr("nombre del nuevo rice")
                         color: Colors.label3
                         font: nome.font
                     }
                 }
             }
             Pill {
-                text: "Salvar como novo"
+                text: I18n.tr("Guardar como nuevo")
                 enabled_: page.busy === "" && nome.text !== ""
                 onChosen: { page.salvar(nome.text); nome.text = ""; }
             }
@@ -203,7 +203,7 @@ RowLayout {
         Text {
             id: nomeErr
             visible: false
-            text: "Use letras minúsculas, números, - _ ."
+            text: I18n.tr("Usa minúsculas, números, - _ .")
             color: Colors.crit
             font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXXS
         }
@@ -217,9 +217,9 @@ RowLayout {
         Layout.fillHeight: true
         spacing: 10
 
-        Heading { text: "Neste rice" + (page.current !== "" ? " (" + page.current + ")" : "") }
+        Heading { text: I18n.tr("En este rice") + (page.current !== "" ? " (" + page.current + ")" : "") }
 
-        Text { text: "Ícones"; color: Colors.label3; font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS }
+        Text { text: I18n.tr("Iconos"); color: Colors.label3; font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS }
         Flickable {
             Layout.fillWidth: true
             Layout.preferredHeight: Math.min(icFlow.implicitHeight, 108)
@@ -244,17 +244,17 @@ RowLayout {
 
         RowLayout {
             spacing: 8
-            Text { text: "Pastas na cor do tema"; color: Colors.label3; Layout.fillWidth: true
+            Text { text: I18n.tr("Carpetas del color del tema"); color: Colors.label3; Layout.fillWidth: true
                    font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS }
-            Pill { text: "Sim"; on: Config.tintFolders; onChosen: { Config.tintFolders = true; Config.applyIcons(); } }
-            Pill { text: "Não"; on: !Config.tintFolders; onChosen: { Config.tintFolders = false; Config.applyIcons(); } }
+            Pill { text: I18n.tr("Sí"); on: Config.tintFolders; onChosen: { Config.tintFolders = true; Config.applyIcons(); } }
+            Pill { text: I18n.tr("No"); on: !Config.tintFolders; onChosen: { Config.tintFolders = false; Config.applyIcons(); } }
         }
 
         RowLayout {
             spacing: 8
-            Text { text: "Tela de login"; color: Colors.label3; Layout.fillWidth: true
+            Text { text: I18n.tr("Pantalla de inicio de sesión"); color: Colors.label3; Layout.fillWidth: true
                    font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS }
-            Pill { text: "Pocket"; enabled_: page.loginOk; on: Config.loginLayout === "pocket"
+            Pill { text: I18n.tr("Pocket"); enabled_: page.loginOk; on: Config.loginLayout === "pocket"
                    onChosen: { Config.loginLayout = "pocket"; Config.applyLogin(); } }
             Pill { text: "thyx"; enabled_: page.loginOk; on: Config.loginLayout === "thyx"
                    onChosen: { Config.loginLayout = "thyx"; Config.applyLogin(); } }
@@ -264,9 +264,9 @@ RowLayout {
         Text {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
-            text: (page.loginOk ? "" : "Tela de login: o tema thyx do SDDM não está instalado. ")
-                + "Cada rice guarda o visual inteiro: shell, cores, wallpaper, ícones e login. "
-                + "Trocar salva antes as mudanças do rice em uso. Os ícones valem para as janelas abertas depois; o login, no próximo login."
+            text: (page.loginOk ? "" : I18n.tr("Pantalla de inicio de sesión: el tema thyx de SDDM no está instalado. "))
+                + I18n.tr("Cada rice guarda el aspecto entero: shell, colores, fondo, iconos e inicio de sesión. ")
+                + I18n.tr("Cambiar guarda antes los cambios del rice en uso. Los iconos valen para las ventanas abiertas después; el inicio de sesión, en el próximo inicio.")
             color: Colors.label3
             font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXXS
         }

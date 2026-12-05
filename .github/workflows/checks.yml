@@ -35,6 +35,11 @@ jobs:
       - name: README keybindings exist in config.kdl
         run: tests/check-keybinds.sh
 
+      - name: Translations complete, nothing visible left unwrapped
+        run: |
+          python3 home/.config/quickshell/tools/i18n-check.py
+          python3 home/.config/quickshell/tools/i18n-check.py --lang pt
+
       - name: Update from v1.1.0, roll back, come back
         run: tests/update-rollback.sh
 

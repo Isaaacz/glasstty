@@ -70,6 +70,36 @@ RE_ENTRADA = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,?
 RE_HUECO = re.compile(r"\{[012]\}")
 
 
+RE_LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def tr_args(texto):
+    """The argument text of every I18n.tr( ... ) call, parentheses balanced."""
+    out, i = [], 0
+    while True:
+        i = texto.find("I18n.tr(", i)
+        if i < 0:
+            return out
+        j = k = i + len("I18n.tr(")
+        depth, quote = 1, None
+        while k < len(texto) and depth:
+            c = texto[k]
+            if quote:
+                if c == "\\":
+                    k += 1
+                elif c == quote:
+                    quote = None
+            elif c in "\"'":
+                quote = c
+            elif c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+            k += 1
+        out.append(texto[j:k - 1])
+        i = k
+
+
 def qmls():
     for nombre in sorted(os.listdir(SHELL)):
         if nombre.endswith(".qml"):
@@ -209,6 +239,13 @@ def main():
             texto = f.read()
         for m in RE_TR.finditer(texto):
             usadas.setdefault(m.group(1), set()).add(nombre)
+        # Every literal inside the call counts too, not just a leading one:
+        # I18n.tr(h < 12 ? "Buenos días" : "Buenas tardes") uses both, and
+        # reading only the first one made those keys look dead.
+        for arg in tr_args(texto):
+            for lit in RE_LIT.findall(arg):
+                if not NO_ES_TEXTO.search(lit):   # "", " ", "~": not text
+                    usadas.setdefault(lit, set()).add(nombre)
         # a visible literal that does NOT sit inside an I18n.tr(
         for m in RE_VIS.finditer(texto):
             crudo = m.group(2)

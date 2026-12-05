@@ -501,7 +501,7 @@ Item {
                             }
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: pbtn.isArmed ? I18n.tr("de novo?") : pbtn.modelData.label
+                                text: pbtn.isArmed ? I18n.tr("¿otra vez?") : pbtn.modelData.label
                                 color: pbtn.isArmed ? Colors.crit : Colors.label3
                                 font.family: Appearance.fontUI; font.pixelSize: 9
                             }
@@ -932,11 +932,11 @@ Item {
                     spacing: 12
                     Repeater {
                         model: [
-                            { label: "CPU", icon: "󰻠", v: SystemStats.cpu, txt: SystemStats.cpu + "%" },
-                            { label: "Memória", icon: "󰍛", v: SystemStats.mem, txt: SystemStats.mem + "%" },
-                            { label: "Disco", icon: "󰋊", v: SystemStats.disk, txt: SystemStats.disk + "%" },
-                            { label: "Bateria", icon: SystemStats.battIcon, v: Math.max(0, SystemStats.batt), txt: SystemStats.batt >= 0 ? SystemStats.batt + "%" : "—" },
-                            { label: "Temperatura", icon: "󰔏", v: SystemStats.cpuTemp > 0 ? Math.min(100, SystemStats.cpuTemp) : 0, txt: SystemStats.cpuTemp > 0 ? Math.round(SystemStats.cpuTemp) + "°C" : "—" }
+                            { label: I18n.tr("CPU"), icon: "󰻠", v: SystemStats.cpu, txt: SystemStats.cpu + "%" },
+                            { label: I18n.tr("Memoria"), icon: "󰍛", v: SystemStats.mem, txt: SystemStats.mem + "%" },
+                            { label: I18n.tr("Disco"), icon: "󰋊", v: SystemStats.disk, txt: SystemStats.disk + "%" },
+                            { label: I18n.tr("Batería"), icon: SystemStats.battIcon, v: Math.max(0, SystemStats.batt), txt: SystemStats.batt >= 0 ? SystemStats.batt + "%" : "—" },
+                            { label: I18n.tr("Temperatura"), icon: "󰔏", v: SystemStats.cpuTemp > 0 ? Math.min(100, SystemStats.cpuTemp) : 0, txt: SystemStats.cpuTemp > 0 ? Math.round(SystemStats.cpuTemp) + "°C" : "—" }
                         ]
                         Rectangle {
                             id: gauge
@@ -1301,10 +1301,10 @@ Item {
                 // origin
                 RowLayout {
                     spacing: 8
-                    Text { text: "Origem"; color: Colors.label2; Layout.preferredWidth: 90
+                    Text { text: I18n.tr("Origen"); color: Colors.label2; Layout.preferredWidth: 90
                            font.family: Appearance.fontUI; font.pixelSize: Appearance.fsS; font.weight: Font.DemiBold }
-                    Pill { text: "Do wallpaper"; on: !coresPage.manual; onChosen: { Config.colorMode = "wallpaper"; Config.applyPalette(); } }
-                    Pill { text: "Manual"; on: coresPage.manual; onChosen: { Config.colorMode = "manual"; Config.applyPalette(); } }
+                    Pill { text: I18n.tr("Del fondo"); on: !coresPage.manual; onChosen: { Config.colorMode = "wallpaper"; Config.applyPalette(); } }
+                    Pill { text: I18n.tr("Manual"); on: coresPage.manual; onChosen: { Config.colorMode = "manual"; Config.applyPalette(); } }
                     Item { Layout.fillWidth: true }
                 }
 
@@ -1312,7 +1312,7 @@ Item {
                 RowLayout {
                     spacing: 8
                     visible: coresPage.manual
-                    Text { text: "Destaque"; color: Colors.label2; Layout.preferredWidth: 90
+                    Text { text: I18n.tr("Acento"); color: Colors.label2; Layout.preferredWidth: 90
                            font.family: Appearance.fontUI; font.pixelSize: Appearance.fsS; font.weight: Font.DemiBold }
                     Repeater {
                         model: ["#5e81ac", "#3b82f6", "#06b6d4", "#14b8a6", "#22c55e", "#84cc16",
@@ -1353,7 +1353,7 @@ Item {
                 RowLayout {
                     spacing: 8
                     visible: coresPage.manual
-                    Text { text: "Fundo"; color: Colors.label2; Layout.preferredWidth: 90
+                    Text { text: I18n.tr("Fondo"); color: Colors.label2; Layout.preferredWidth: 90
                            font.family: Appearance.fontUI; font.pixelSize: Appearance.fsS; font.weight: Font.DemiBold }
                     Repeater {
                         model: ["", "#0b0b0d", "#16171b", "#1e2128", "#0f1724", "#131a14", "#1d1216", "#241a12", "#eceff4"]
@@ -1371,7 +1371,7 @@ Item {
                 // the current palette, as pywal wrote it
                 Text {
                     Layout.topMargin: 6
-                    text: "Paleta atual"
+                    text: I18n.tr("Paleta actual")
                     color: Colors.label3
                     font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS; font.weight: Font.DemiBold
                 }
@@ -1381,11 +1381,11 @@ Item {
                 property int editIdx: -1
                 property var edits: ({})
                 readonly property var slots: [
-                    { slot: "background", name: "Fundo" },        { slot: "color0", name: "Fundo 2" },
-                    { slot: "color1", name: "Cor 1" },             { slot: "color2", name: "Cor 2" },
-                    { slot: "color3", name: "Cor 3" },             { slot: "color4", name: "Destaque (cor 4)" },
-                    { slot: "color5", name: "Cor 5" },             { slot: "color6", name: "Cor 6" },
-                    { slot: "color8", name: "Apagado" },           { slot: "foreground", name: "Texto" }
+                    { slot: "background", name: I18n.tr("Fondo") },        { slot: "color0", name: I18n.tr("Fondo 2") },
+                    { slot: "color1", name: I18n.tr("Color 1") },             { slot: "color2", name: I18n.tr("Color 2") },
+                    { slot: "color3", name: I18n.tr("Color 3") },             { slot: "color4", name: I18n.tr("Acento (color 4)") },
+                    { slot: "color5", name: I18n.tr("Color 5") },             { slot: "color6", name: I18n.tr("Color 6") },
+                    { slot: "color8", name: I18n.tr("Atenuado") },           { slot: "foreground", name: I18n.tr("Texto") }
                 ]
                 readonly property var slotColors: [Colors.bg, Colors.bgAlt, Colors.c1, Colors.c2, Colors.c3, Colors.c4,
                     Colors.c5, Colors.c6, Colors.dim, Colors.fg]
@@ -1478,10 +1478,10 @@ Item {
                                 }
                                 Pill {
                                     visible: drawer.cur !== null && coresPage.edits[drawer.cur.slot] !== undefined
-                                    text: "Original"
+                                    text: I18n.tr("Original")
                                     onChosen: coresPage.editColor(drawer.cur.slot, "")
                                 }
-                                Pill { text: "Fechar"; onChosen: coresPage.editIdx = -1 }
+                                Pill { text: I18n.tr("Cerrar"); onChosen: coresPage.editIdx = -1 }
                             }
                             Flow {
                                 Layout.fillWidth: true
@@ -1555,7 +1555,7 @@ Item {
                 Text {
                     Layout.topMargin: 6
                     visible: !coresPage.manual
-                    text: "Variações deste wallpaper"
+                    text: I18n.tr("Variaciones de este fondo")
                     color: Colors.label3
                     font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS; font.weight: Font.DemiBold
                 }

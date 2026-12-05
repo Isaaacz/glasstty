@@ -80,7 +80,7 @@ Rectangle {
             spacing: 8
 
             StyledText {
-                text: I18n.tr("Wallpapers")
+                text: I18n.tr("Fondos")
                 color: Colors.label
                 font.family: Appearance.fontUI
                 font.pixelSize: Appearance.fsXXS
@@ -89,8 +89,8 @@ Rectangle {
             StyledText {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: walls.count > 0 ? walls.count + "  ·  " + I18n.tr("clique para aplicar")
-                                      : I18n.tr("Coloque imagens em") + " " + root.wallsDir.replace(root.home, "~")
+                text: walls.count > 0 ? walls.count + "  ·  " + I18n.tr("clic para aplicar")
+                                      : I18n.tr("Pon imágenes en") + " " + root.wallsDir.replace(root.home, "~")
                 color: Colors.label3
                 font.family: Appearance.fontUI
                 font.pixelSize: 8

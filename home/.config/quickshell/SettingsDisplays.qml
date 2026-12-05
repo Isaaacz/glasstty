@@ -371,7 +371,7 @@ Flickable {
                 shown: Displays.arranged
                 active: !Displays.trying
                 label: I18n.tr("Olvidar esta distribución")
-                hint: "Devolve estas telas à colocação automática do niri. Não mexe nas distribuições salvas para outros conjuntos de telas."
+                hint: I18n.tr("Devuelve estas pantallas a la colocación automática de niri. No toca las distribuciones guardadas para otros conjuntos de pantallas.")
                 SettingsControls.Btn_ {
                     text: root.confirming === "forget" ? I18n.tr("Confirmar") : I18n.tr("Olvidar")
                     danger: true

@@ -61,7 +61,7 @@ proposta, o risco da mudança e como validar.
 
 ### Médio
 
-**M1. Textos visíveis fora da tradução**
+**M1. Textos visíveis fora da tradução** ✅ corrigido
 - Onde: `tools/i18n-check.py` falha hoje: **38 textos visíveis sem
   `I18n.tr`**, como a página de rices (`RicesPage.qml:118, 162, 198`) e as
   dicas dos botões rápidos (`ControlPanel.qml:196-202`), **5 chaves sem
@@ -70,6 +70,11 @@ proposta, o risco da mudança e como validar.
   de tradução crescem com lixo.
 - Proposta: envolver os textos, apagar as entradas mortas e colocar o
   `i18n-check.py` no CI para que não volte.
+- Feito: os 38 textos envolvidos (com chaves em espanhol, como o resto),
+  as 5 traduções completadas, as 166 entradas mortas apagadas e o
+  verificador no CI, para português e inglês. O verificador também passou a
+  ler todos os textos dentro de `I18n.tr(...)`: antes ele achava que a
+  saudação da Central ("Buenos días"…, num `?:`) não era usada.
 - Risco: baixo. Teste: o próprio `i18n-check.py` saindo com 0 e uma olhada
   nos Ajustes em inglês.
 

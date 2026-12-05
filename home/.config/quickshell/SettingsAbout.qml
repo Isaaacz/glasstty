@@ -166,7 +166,7 @@ Flickable {
                 // to tell them where things are.
                 shown: root.info["motion"] === "1"
                 label: I18n.tr("Lenguaje de movimiento")
-                hint: "A especificação de durações, curvas e forma que o shell segue."
+                hint: I18n.tr("La especificación de duraciones, curvas y forma que sigue el shell.")
                 SettingsControls.Val_ { text: "~/.config/motion-language.md" }
             }
         }

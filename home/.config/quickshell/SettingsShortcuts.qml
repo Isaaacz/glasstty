@@ -17,7 +17,7 @@ Flickable {
     id: root
 
     // This fork: under niri the list comes from ~/.config/niri/config.kdl.
-    property string note: "Lidos de ~/.config/niri/config.kdl. Super+K abre esta mesma lista."
+    property string note: I18n.tr("Leídos de ~/.config/niri/config.kdl. Súper+K abre esta misma lista.")
     property var binds: []
     readonly property int matchCount: cShell.visibleRows + cWin.visibleRows + cWs.visibleRows
         + cApps.visibleRows + cSys.visibleRows
@@ -250,7 +250,7 @@ Flickable {
         SettingsControls.Note_ {
             Layout.topMargin: 10
             visible: root.binds.length === 0
-            text: "Não foi possível ler nenhum atalho do config.kdl."
+            text: I18n.tr("No se pudo leer ningún atajo de config.kdl.")
         }
 
         SettingsControls.Note_ {
