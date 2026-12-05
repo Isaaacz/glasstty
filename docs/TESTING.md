@@ -13,6 +13,23 @@ runs it on every push; run it locally the same way:
 tests/sandbox-install.sh
 ```
 
+`tests/update-rollback.sh` follows [UPDATING.md](UPDATING.md) step by step in
+a throwaway `HOME` and a throwaway clone: it installs the previous release
+(`v1.1.0`), changes a setting, updates
+to the committed `HEAD` (the CHANGELOG's heads-up, the pull, the installer),
+rolls back with a checkout alone, comes back, and checks that the setting
+survives every step, that the links keep resolving and that a rerun changes
+nothing. It also checks the failure the heads-up prevents: without it, git
+refuses the pull, so the settings are not lost. It needs the release tags (CI
+fetches the full history):
+
+```bash
+tests/update-rollback.sh
+```
+
+`tests/check-keybinds.sh` checks that every key in the README's keybinding
+table is bound in `home/.config/niri/config.kdl`, the source of truth.
+
 `tests/qml-check.sh` checks the QML before it reaches a live session: qmllint
 over every file, failing only on what breaks at runtime (syntax errors,
 imports that do not resolve, names that exist nowhere, members missing from

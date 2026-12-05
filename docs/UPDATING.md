@@ -34,9 +34,17 @@ git pull
 
 1. **Read the top of [CHANGELOG.md](../CHANGELOG.md) first.** A "Heads-up
    before you pull" says when something needs a step before the pull. For
-   example, `quickshell-rice.json` stopped being a link into the repo; an old
-   link must be copied out before pulling, or the pull deletes it:
-   `cp --remove-destination "$(readlink -f ~/.config/quickshell-rice.json)" ~/.config/quickshell-rice.json`.
+   example, `quickshell-rice.json` stopped being a link into the repo. With an
+   old install your settings were written inside the clone, so `git pull`
+   refuses to run ("local changes would be overwritten"). Copy them out, give
+   git its file back, then pull:
+
+   ```bash
+   cp --remove-destination "$(readlink -f ~/.config/quickshell-rice.json)" ~/.config/quickshell-rice.json
+   git -C ~/Projetos/glasstty checkout -- home/.config/quickshell-rice.json
+   ```
+
+   (`tests/update-rollback.sh` runs exactly this path, from v1.1.0.)
 2. The shell reloads by itself when its files change. niri reloads
    `config.kdl` live. Log out and back in only if the CHANGELOG says so.
 3. `tests/verify-install.sh` checks the result without changing anything.

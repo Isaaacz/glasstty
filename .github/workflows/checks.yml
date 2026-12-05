@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the update test starts from an older release tag
 
       - name: List shell scripts
         run: |
@@ -32,6 +34,9 @@ jobs:
 
       - name: README keybindings exist in config.kdl
         run: tests/check-keybinds.sh
+
+      - name: Update from v1.1.0, roll back, come back
+        run: tests/update-rollback.sh
 
       - name: Python syntax
         run: |

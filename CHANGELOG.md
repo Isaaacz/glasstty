@@ -5,8 +5,11 @@
 **Heads-up before you pull**
 - `~/.config/quickshell-rice.json` (your Settings) is no longer kept in the
   repo nor linked from it: it is your own file now. If yours is still a link
-  into the repo, copy it out first, or the pull removes it:
-  `cp --remove-destination "$(readlink -f ~/.config/quickshell-rice.json)" ~/.config/quickshell-rice.json`.
+  into the repo, your settings were being written inside the clone, and
+  `git pull` refuses to run over them. Copy them out, then let git have its
+  file back, then pull:
+  `cp --remove-destination "$(readlink -f ~/.config/quickshell-rice.json)" ~/.config/quickshell-rice.json`
+  and `git -C ~/Projetos/glasstty checkout -- home/.config/quickshell-rice.json`.
   A fresh install gets it created with the defaults on first start.
   [docs/UPDATING.md](docs/UPDATING.md) has the whole update and rollback path.
 - Machine-specific niri rules go in `~/.config/niri/local.kdl`, which
@@ -90,6 +93,10 @@
 - CI lints and loads every QML file headless (`tests/qml-check.sh`), and checks
   that the keybinding table in this README exists in `config.kdl`
   (`tests/check-keybinds.sh`).
+- `tests/update-rollback.sh` (CI) updates from v1.1.0 to the current commit,
+  rolls back and comes back, following docs/UPDATING.md, and checks your
+  settings survive every step. It found that the pull was refused after the
+  old heads-up alone; the heads-up now has the missing step.
 
 **Known issues**
 - The lock screen's card and photo, music and battery do not reach the login.
