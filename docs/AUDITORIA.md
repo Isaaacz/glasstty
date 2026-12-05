@@ -89,6 +89,10 @@ proposta, o risco da mudança e como validar.
   uma face por arquivo saindo do `NotchContent`.
 - Risco: médio, por isso uma extração por commit. Teste: o `qml-check` e uma
   captura do pedaço extraído.
+- Andamento: `NotifList` e `ProfileCard` saíram da Central (1738 → 1353), e
+  seis faces saíram do `NotchContent` (1119 → 429): repouso, hover, OSD,
+  pareamento, faixa e notificação. Faltam pedaços do `TopShell` e do
+  `LauncherPanel`.
 
 **M3. Um erro de sintaxe em qualquer singleton derruba o shell inteiro**
 - Onde: visto no log ao editar o `Energy.qml`. Um erro de sintaxe derrubou
