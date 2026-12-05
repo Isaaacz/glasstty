@@ -737,7 +737,8 @@ Item {
                         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
                         // what this row shows, worked out once
-                        readonly property var n: nrow.modelData
+                        // null for an instant while a closed notification's row is torn down
+                        readonly property var n: nrow.modelData || null
                         readonly property string kind: NotificationCenter.notifKind(nrow.n)
                         readonly property color kindColor: NotificationCenter.notifKindColor(nrow.kind)
                         readonly property string pic: NotificationCenter.notifImage(nrow.n)
@@ -745,7 +746,7 @@ Item {
                         readonly property bool crit: nrow.n !== null && nrow.n.urgency === NotificationUrgency.Critical
                         // `notch` cards and the shell's own notices say nothing with
                         // their app name; real applications do.
-                        readonly property string app: (nrow.kind !== "" || nrow.n.appName === "notch") ? ""
+                        readonly property string app: (!nrow.n || nrow.kind !== "" || nrow.n.appName === "notch") ? ""
                             : (nrow.n.appName || "")
                         readonly property string meta: [nrow.app, NotificationCenter.notifAgo(nrow.n)]
                             .filter(x => x !== "").join(" · ")
@@ -799,7 +800,7 @@ Item {
                                     spacing: 6
                                     Text {
                                         Layout.fillWidth: true
-                                        text: NotificationCenter.tn(nrow.n.summary || nrow.n.appName || "")
+                                        text: nrow.n ? NotificationCenter.tn(nrow.n.summary || nrow.n.appName || "") : ""
                                         color: nrow.crit ? Colors.crit : Colors.label
                                         wrapMode: Text.Wrap
                                         maximumLineCount: 2
@@ -827,7 +828,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     visible: text.length > 0
-                                    text: NotificationCenter.tn(nrow.n.body)
+                                    text: nrow.n ? NotificationCenter.tn(nrow.n.body) : ""
                                     color: Colors.label2
                                     wrapMode: Text.Wrap
                                     maximumLineCount: 2

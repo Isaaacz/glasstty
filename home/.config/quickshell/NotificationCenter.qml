@@ -151,10 +151,13 @@ Singleton {
 
     // Identical notices (same app, title and text) are one row with a count:
     // five "Claude is done" are not five things to read. The row is the newest.
-    function notifKey(n) { return (n.appName || "") + "\u0001" + (n.summary || "") + "\u0001" + (n.body || ""); }
+    // A notification that just closed can still be passed in as null for an
+    // instant (a list row being torn down): it has no key and no group.
+    function notifKey(n) { return n ? (n.appName || "") + "\u0001" + (n.summary || "") + "\u0001" + (n.body || "") : ""; }
     readonly property var notifHeads: {
         const seen = {}, out = [];
         for (const n of root.notifications) {
+            if (!n) continue;
             const k = root.notifKey(n);
             if (seen[k]) continue;
             seen[k] = true;
@@ -163,6 +166,7 @@ Singleton {
         return out;
     }
     function notifDupes(n) {
+        if (!n) return [];
         const k = root.notifKey(n);
         return root.notifications.filter(m => root.notifKey(m) === k);
     }

@@ -854,8 +854,12 @@ Item {
         RowBase {
             id: appRow
             required property var modelData
+            // the entry, or {} for the instant a row outlives its app (the list
+            // changed under an open launcher): never null to the bindings below
+            readonly property var app: appRow.modelData || ({})
 
             onActivated: function (button) {
+                if (!appRow.modelData) return;
                 if (button === Qt.RightButton) Launcher.toggleFav(appRow.modelData);
                 else Launcher.launchApp(appRow.modelData);
             }
@@ -867,7 +871,7 @@ Item {
                 Image {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 30
-                    source: Quickshell.iconPath(appRow.modelData.icon, "application-x-executable")
+                    source: Quickshell.iconPath(appRow.app.icon || "", "application-x-executable")
                     sourceSize.width: 30
                     sourceSize.height: 30
                     fillMode: Image.PreserveAspectFit
@@ -878,7 +882,7 @@ Item {
                     spacing: 0
                     Text {
                         Layout.fillWidth: true
-                        text: appRow.modelData.name || ""
+                        text: appRow.app.name || ""
                         color: Colors.label
                         elide: Text.ElideRight
                         font.family: Appearance.fontUI
@@ -888,7 +892,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: text.length > 0
-                        text: appRow.modelData.comment || appRow.modelData.genericName || ""
+                        text: appRow.app.comment || appRow.app.genericName || ""
                         color: Colors.label2
                         elide: Text.ElideRight
                         font.family: Appearance.fontUI

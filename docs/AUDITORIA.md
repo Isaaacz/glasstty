@@ -24,7 +24,7 @@ proposta, o risco da mudança e como validar.
 
 ### Alto
 
-**A1. Notificações removidas viram `null` dentro das linhas da lista**
+**A1. Notificações removidas viram `null` dentro das linhas da lista** ✅ corrigido
 - Onde: `ControlPanel.qml:748, 802, 830` (`nrow.n.appName`, `.summary`,
   `.body`) e `NotificationCenter.qml:154` (`notifKey(n)`).
 - O que acontece: quando uma notificação é fechada ou expira, por um instante
@@ -38,7 +38,7 @@ proposta, o risco da mudança e como validar.
 - Risco: baixo (só proteções). Teste: mandar e fechar várias notificações
   seguidas com a Central aberta e conferir que o log não tem `TypeError`.
 
-**A2. A mesma falha nas linhas de app do lançador**
+**A2. A mesma falha nas linhas de app do lançador** ✅ corrigido
 - Onde: `LauncherPanel.qml:870, 881, 891` (`appRow.modelData.icon`, `.name`,
   `.comment`).
 - O que acontece: `modelData` fica `null` quando a lista de apps muda com o
