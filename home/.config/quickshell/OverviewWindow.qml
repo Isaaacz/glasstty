@@ -169,7 +169,7 @@ Item {
         border.width: 1
         border.color: tile.dragging ? Colors.accent
             : tile.hovered ? Qt.rgba(1, 1, 1, 0.45)
-            : tile.focused ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.7)
+            : tile.focused ? Colors.accentA(0.7)
             : Colors.hairline
         Behavior on border.color { ColorAnimation { duration: Appearance.mQuick } }
 
@@ -201,7 +201,7 @@ Item {
         // State veil. It goes INSIDE the clip so it respects the corners.
         Rectangle {
             anchors.fill: parent
-            color: tile.dragging ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.14)
+            color: tile.dragging ? Colors.accentA(0.14)
                 : tile.hovered ? Colors.fill2 : "transparent"
             Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
         }

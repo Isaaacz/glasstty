@@ -109,7 +109,7 @@ Item {
                         ? Qt.rgba(Colors.crit.r, Colors.crit.g, Colors.crit.b, 0.52)
                         : btn.sel
                         ? (modelData.danger ? Qt.rgba(Colors.crit.r, Colors.crit.g, Colors.crit.b, 0.26)
-                                            : Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.26))
+                                            : Colors.accentA(0.26))
                         : bMa.containsMouse ? Colors.fill2 : Colors.fill3
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
                     scale: bMa.pressed ? 0.95 : 1

@@ -57,7 +57,7 @@ Item {
         if (nivel === 0)
             return Colors.fill3;               // blank day, barely a gap
         const a = [0, 0.30, 0.52, 0.74, 1.0][nivel];
-        return Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, a);
+        return Colors.accentA(a);
     }
 
     // "hace 2 h" (2 h ago). Recomputed when GitHub.github changes, which

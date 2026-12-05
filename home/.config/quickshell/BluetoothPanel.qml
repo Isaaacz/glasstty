@@ -167,7 +167,7 @@ Item {
         Layout.fillWidth: true
         Layout.preferredHeight: 46
         radius: 12
-        color: dev.modelData.connected ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.18)
+        color: dev.modelData.connected ? Colors.accentA(0.18)
              : dMa.containsMouse ? Colors.fill2 : Colors.fill3
         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 

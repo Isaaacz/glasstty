@@ -141,7 +141,7 @@ Item {
                 // this size would eat the whole corner (same reasoning as the miniature
                 // bar in SettingsBarPreview).
                 radius: 7
-                color: plate.chosen ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.30)
+                color: plate.chosen ? Colors.accentA(0.30)
                                     : Colors.fill3
                 border.width: 1
                 border.color: plate.chosen ? Colors.accent : Colors.hairline

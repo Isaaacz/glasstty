@@ -270,7 +270,7 @@ Scope {
                             radius: 19
                             color: search.activeFocus ? Colors.fill1 : Colors.fill3
                             border.width: search.activeFocus ? 1 : 0
-                            border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.5)
+                            border.color: Colors.accentA(0.5)
                             Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
                             Behavior on border.color { ColorAnimation { duration: Appearance.mQuick } }
 
@@ -294,7 +294,7 @@ Scope {
                                         anchors.verticalCenter: parent.verticalCenter
                                         width: parent.width
                                         color: Colors.label
-                                        selectionColor: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.45)
+                                        selectionColor: Colors.accentA(0.45)
                                         selectByMouse: true
                                         clip: true
                                         font.family: Appearance.fontUI
@@ -407,7 +407,7 @@ Scope {
                                                 implicitHeight: 20
                                                 radius: 7
                                                 color: navItem.sel
-                                                    ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.28)
+                                                    ? Colors.accentA(0.28)
                                                     : Colors.fill3
                                                 Text {
                                                     id: hitText
@@ -475,7 +475,7 @@ Scope {
                                 Layout.preferredWidth: 40
                                 Layout.preferredHeight: 40
                                 radius: 14
-                                color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16)
+                                color: Colors.accentA(0.16)
                                 Text {
                                     anchors.centerIn: parent
                                     text: root.sectionInfo(root.section).icon

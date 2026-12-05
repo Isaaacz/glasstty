@@ -75,7 +75,7 @@ Item {
         property bool active: false
         signal chosen()
         width: 38; height: 38; radius: 12
-        color: rb.active ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.85)
+        color: rb.active ? Colors.accentA(0.85)
              : (rbMa.containsMouse ? Colors.fill2 : "transparent")
         Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
         Text {
@@ -92,7 +92,7 @@ Item {
         implicitWidth: 32
         implicitHeight: 32
         radius: 16
-        color: root.powerDrawer ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.85)
+        color: root.powerDrawer ? Colors.accentA(0.85)
              : (pbMa.containsMouse ? Colors.fill2 : Colors.fill3)
         Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
         Text {
@@ -114,7 +114,7 @@ Item {
         Layout.fillWidth: true
         Layout.preferredHeight: 38
         radius: 13
-        color: qt.on ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.85)
+        color: qt.on ? Colors.accentA(0.85)
              : (qtMa.containsMouse ? Colors.fill2 : Colors.fill3)
         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
         Text {
@@ -275,7 +275,7 @@ Item {
                         radius: 62
                         color: Colors.fill3
                         border.width: 2
-                        border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.55)
+                        border.color: Colors.accentA(0.55)
                         Image {
                             id: bigAvatar
                             anchors.fill: parent
@@ -394,7 +394,7 @@ Item {
                     radius: 20
                     color: Colors.fill3
                     border.width: 1
-                    border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.45)
+                    border.color: Colors.accentA(0.45)
                     Image {
                         id: avatarImg
                         anchors.fill: parent
@@ -484,7 +484,7 @@ Item {
                         Layout.preferredHeight: 40
                         radius: 11
                         color: pbtn.isArmed ? Qt.rgba(Colors.crit.r, Colors.crit.g, Colors.crit.b, 0.28)
-                            : (pma.containsMouse ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16) : Colors.fill3)
+                            : (pma.containsMouse ? Colors.accentA(0.16) : Colors.fill3)
                         border.width: 1
                         border.color: pbtn.isArmed ? Qt.rgba(Colors.crit.r, Colors.crit.g, Colors.crit.b, 0.6) : Colors.hairline
                         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
@@ -562,7 +562,7 @@ Item {
                         implicitWidth: cnt.implicitWidth + 12
                         implicitHeight: 17
                         radius: 9
-                        color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.28)
+                        color: Colors.accentA(0.28)
                         Text {
                             id: cnt
                             anchors.centerIn: parent
@@ -582,7 +582,7 @@ Item {
                     // Do not disturb, like the reference's bell (Settings moved to the rail).
                     Rectangle {
                         width: 28; height: 28; radius: 14
-                        color: NotificationCenter.dnd ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.35)
+                        color: NotificationCenter.dnd ? Colors.accentA(0.35)
                              : (bellMa.containsMouse ? Colors.fill1 : Colors.fill2)
                         Text {
                             anchors.centerIn: parent
@@ -1032,11 +1032,11 @@ Item {
                     Layout.preferredHeight: 42
                     radius: 13
                     color: performanceMa.containsMouse
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.14)
+                        ? Colors.accentA(0.14)
                         : Colors.fill3
                     border.width: 1
                     border.color: performanceMa.containsMouse
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.26)
+                        ? Colors.accentA(0.26)
                         : Colors.hairline
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
@@ -1086,11 +1086,11 @@ Item {
                     Layout.preferredHeight: 42
                     radius: 13
                     color: githubMa.containsMouse
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.14)
+                        ? Colors.accentA(0.14)
                         : Colors.fill3
                     border.width: 1
                     border.color: githubMa.containsMouse
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.26)
+                        ? Colors.accentA(0.26)
                         : Colors.hairline
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
@@ -1149,9 +1149,7 @@ Item {
                                                     ? miniCol.niveles[index] : -1
                                             color: lvl < 0 ? "transparent"
                                                  : lvl === 0 ? Colors.fill3
-                                                 : Qt.rgba(Colors.accent.r, Colors.accent.g,
-                                                           Colors.accent.b,
-                                                           [0, 0.30, 0.52, 0.74, 1.0][lvl])
+                                                 : Colors.accentA([0, 0.30, 0.52, 0.74, 1.0][lvl])
                                         }
                                     }
                                 }
@@ -1194,11 +1192,11 @@ Item {
                         Layout.preferredHeight: 42
                         radius: 13
                         color: extraMa.containsMouse
-                            ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.14)
+                            ? Colors.accentA(0.14)
                             : Colors.fill3
                         border.width: 1
                         border.color: extraMa.containsMouse
-                            ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.26)
+                            ? Colors.accentA(0.26)
                             : Colors.hairline
                         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
@@ -1289,7 +1287,7 @@ Item {
                     Layout.preferredHeight: 34
                     Layout.preferredWidth: plT.implicitWidth + 32
                     radius: 17
-                    color: pl.on ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.85) : (plMa.containsMouse ? Colors.fill2 : Colors.fill3)
+                    color: pl.on ? Colors.accentA(0.85) : (plMa.containsMouse ? Colors.fill2 : Colors.fill3)
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
                     // On the accent: black or white by the accent's lightness, so it always reads.
                     readonly property bool lightAccent: (0.2126 * Colors.accent.r + 0.7152 * Colors.accent.g + 0.0722 * Colors.accent.b) > 0.45

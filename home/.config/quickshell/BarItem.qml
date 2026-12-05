@@ -37,7 +37,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 8
-        color: root.active ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.28)
+        color: root.active ? Colors.accentA(0.28)
              : (ma.containsMouse && root.interactive) ? Qt.rgba(0, 0, 0, 0.45)
              : "transparent"
         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }

@@ -160,7 +160,7 @@ Item {
                 Behavior on height { NumberAnimation { duration: Appearance.mIn; easing.type: Easing.OutCubic } }
                 radius: 12
                 clip: true
-                color: modelData.connected ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.18)
+                color: modelData.connected ? Colors.accentA(0.18)
                      : (netMa.containsMouse || netRow.asking || netRow.index === list.currentIndex) ? Colors.fill2
                      : Colors.fill3
                 Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
@@ -297,7 +297,7 @@ Item {
                         Rectangle {
                             Layout.preferredWidth: 74; Layout.preferredHeight: 30
                             radius: 9
-                            color: okMa.containsMouse ? Colors.accent : Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.28)
+                            color: okMa.containsMouse ? Colors.accent : Colors.accentA(0.28)
                             Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
                             Text {
                                 anchors.centerIn: parent

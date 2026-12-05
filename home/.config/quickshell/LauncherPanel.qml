@@ -359,7 +359,7 @@ Item {
                 Layout.preferredWidth: modeChip.implicitWidth + 20
                 Layout.preferredHeight: 26
                 radius: 9
-                color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16)
+                color: Colors.accentA(0.16)
 
                 RowLayout {
                     id: modeChip
@@ -685,7 +685,7 @@ Item {
             Layout.preferredHeight: root.hasSpecial ? 56 : 0
             visible: root.hasSpecial
             radius: 12
-            color: root.calcSelected ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20)
+            color: root.calcSelected ? Colors.accentA(0.20)
                  : calcMa.containsMouse ? Colors.fill2 : "transparent"
             Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
@@ -814,7 +814,7 @@ Item {
         width: list.width
         height: ShellState.launcherRowH
         radius: 12
-        color: base.sel ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20)
+        color: base.sel ? Colors.accentA(0.20)
              : (baseMa.containsMouse && root.mouseNav) ? Colors.fill2
              : "transparent"
         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
@@ -1136,7 +1136,7 @@ Item {
                     Layout.preferredHeight: 20
                     radius: 7
                     color: winRow.modelData.ws === ShellState.activeWs
-                           ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.22)
+                           ? Colors.accentA(0.22)
                            : Colors.fill3
 
                     Text {

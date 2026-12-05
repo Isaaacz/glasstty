@@ -172,7 +172,7 @@ QtObject {
                 visible: a.icon.length > 0
                 Layout.preferredWidth: 28; Layout.preferredHeight: 28
                 radius: 9
-                color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16)
+                color: Colors.accentA(0.16)
                 Text {
                     anchors.centerIn: parent
                     text: a.icon
@@ -387,7 +387,7 @@ QtObject {
                 visible: valBox.editing
                 horizontalAlignment: TextInput.AlignRight
                 color: Colors.label
-                selectionColor: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.45)
+                selectionColor: Colors.accentA(0.45)
                 selectByMouse: true
                 font.family: Appearance.fontUI
                 font.pixelSize: Appearance.fsXS
@@ -473,7 +473,7 @@ QtObject {
         radius: 16
         color: tIn.activeFocus ? Colors.fill1 : Colors.fill3
         border.width: tIn.activeFocus ? 1 : 0
-        border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.5)
+        border.color: Colors.accentA(0.5)
         Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
 
         TextInput {
@@ -482,7 +482,7 @@ QtObject {
             text: tf.text
             maximumLength: tf.maxLength
             color: Colors.label
-            selectionColor: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.45)
+            selectionColor: Colors.accentA(0.45)
             selectByMouse: true
             clip: true
             font.family: Appearance.fontUI

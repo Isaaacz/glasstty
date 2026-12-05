@@ -391,7 +391,7 @@ Item {
                 implicitWidth: backRow.implicitWidth + 24
                 implicitHeight: 29
                 radius: Appearance.radS
-                color: backMa.containsMouse ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16)
+                color: backMa.containsMouse ? Colors.accentA(0.16)
                                             : Colors.fill3
                 Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 

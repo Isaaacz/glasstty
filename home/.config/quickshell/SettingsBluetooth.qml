@@ -165,7 +165,7 @@ Flickable {
         Layout.preferredHeight: 44
         visible: dev.matches
         radius: Appearance.radS
-        color: dev.modelData.connected ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.18)
+        color: dev.modelData.connected ? Colors.accentA(0.18)
              : dMa.containsMouse ? Colors.fill2 : "transparent"
         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 

@@ -101,7 +101,7 @@ proposta, o risco da mudança e como validar.
   descreve) pegaria antes do commit.
 - Risco: nenhum para quem usa o glasstty (é ferramenta de quem desenvolve).
 
-**M4. A mesma cor translúcida escrita 53 vezes**
+**M4. A mesma cor translúcida escrita 53 vezes** ✅ corrigido (54, uma estava em três linhas)
 - Onde: `Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, x)`
   aparece **53 vezes em 22 arquivos**.
 - Proposta: `Colors.accentA(x)`, uma função só, e trocar as ocorrências aos

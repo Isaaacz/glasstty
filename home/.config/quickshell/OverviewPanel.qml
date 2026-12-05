@@ -259,7 +259,7 @@ Item {
                 // visual hierarchy: if it competes, the grid turns into noise.
                 Rectangle {
                     anchors.fill: parent
-                    color: cell.isDrop ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20)
+                    color: cell.isDrop ? Colors.accentA(0.20)
                         : cell.isHover ? Qt.rgba(0, 0, 0, 0.28) : Qt.rgba(0, 0, 0, 0.44)
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
                 }

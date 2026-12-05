@@ -161,9 +161,9 @@ Item {
                     width: todayLbl.implicitWidth + 16
                     radius: Appearance.radS
                     color: todayMa.pressed
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.35)
+                        ? Colors.accentA(0.35)
                         : todayMa.containsMouse
-                        ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20)
+                        ? Colors.accentA(0.20)
                         : Colors.fill3
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
                     scale: todayMa.pressed ? 0.95 : 1

@@ -154,7 +154,7 @@ Rectangle {
                     color: "transparent"
                     border.width: tile.isCurrent ? 2 : (tileMa.containsMouse ? 1 : 0)
                     border.color: tile.isCurrent ? Colors.accent
-                        : Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.6)
+                        : Colors.accentA(0.6)
                 }
                 MouseArea {
                     id: tileMa

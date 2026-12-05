@@ -94,9 +94,9 @@ Flickable {
             visible: Displays.trying
             implicitHeight: 58
             radius: Appearance.radM
-            color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16)
+            color: Colors.accentA(0.16)
             border.width: 1
-            border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.55)
+            border.color: Colors.accentA(0.55)
 
             RowLayout {
                 anchors { fill: parent; leftMargin: 14; rightMargin: 12 }

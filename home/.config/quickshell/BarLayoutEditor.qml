@@ -55,7 +55,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: Math.max(44, flow.implicitHeight + 16)
         radius: 12
-        color: drop.containsDrag ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16) : Colors.fill3
+        color: drop.containsDrag ? Colors.accentA(0.16) : Colors.fill3
         border.width: 1
         border.color: drop.containsDrag ? Colors.accent : Colors.hairline
         Behavior on color { ColorAnimation { duration: Appearance.mQuick } }

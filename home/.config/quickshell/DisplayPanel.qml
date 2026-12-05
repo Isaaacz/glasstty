@@ -85,10 +85,10 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: 16
-                    color: card.sel ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.26)
+                    color: card.sel ? Colors.accentA(0.26)
                         : cMa.containsMouse ? Colors.fill2 : Colors.fill3
                     border.width: card.isNow ? 1.5 : 0
-                    border.color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.7)
+                    border.color: Colors.accentA(0.7)
                     Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
                     scale: cMa.pressed ? 0.95 : 1
                     Behavior on scale { NumberAnimation { duration: Appearance.mQuick; easing.type: Easing.OutCubic } }

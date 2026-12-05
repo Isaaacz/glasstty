@@ -632,8 +632,8 @@ Item {
                         implicitHeight: 30
                         radius: 15
                         color: modelData.ok
-                            ? (btBtnMa.containsMouse ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.34)
-                                                     : Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20))
+                            ? (btBtnMa.containsMouse ? Colors.accentA(0.34)
+                                                     : Colors.accentA(0.20))
                             : (btBtnMa.containsMouse ? Colors.fill2 : Colors.fill3)
                         Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
 
@@ -1039,7 +1039,7 @@ Item {
                 Layout.preferredWidth: 38
                 Layout.preferredHeight: 38
                 radius: 12
-                color: Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.20)
+                color: Colors.accentA(0.20)
                 Text {
                     anchors.centerIn: parent
                     text: Icons.gamepad

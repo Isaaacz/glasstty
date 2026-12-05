@@ -94,7 +94,7 @@ RowLayout {
         implicitWidth: plT.implicitWidth + 26
         radius: 15
         opacity: pl.enabled_ ? 1 : 0.45
-        color: pl.on ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.85) : (plMa.containsMouse ? Colors.fill2 : Colors.fill3)
+        color: pl.on ? Colors.accentA(0.85) : (plMa.containsMouse ? Colors.fill2 : Colors.fill3)
         Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
         // On the accent: black or white by its lightness (same rule as the Cores page).
         readonly property bool lightAccent: (0.2126 * Colors.accent.r + 0.7152 * Colors.accent.g + 0.0722 * Colors.accent.b) > 0.45
@@ -137,7 +137,7 @@ RowLayout {
                 width: list.width
                 height: 48
                 radius: 14
-                color: modelData.current ? Qt.rgba(Colors.accent.r, Colors.accent.g, Colors.accent.b, 0.16) : Colors.fill3
+                color: modelData.current ? Colors.accentA(0.16) : Colors.fill3
                 border.width: modelData.current ? 1 : 0
                 border.color: Colors.accent
                 ColumnLayout {

@@ -125,6 +125,11 @@ Singleton {
         onLoadFailed: root.wallStrip = root.bg
     }
 
+    // The accent at a given opacity: hover fills, selected cards, soft borders.
+    // It was written out as Qt.rgba(Colors.accent.r, …, a) 53 times across 22
+    // files; a binding that calls this still follows accent changes.
+    function accentA(a) { return Qt.rgba(root.accent.r, root.accent.g, root.accent.b, a); }
+
     function _lin(x) { return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
     function luminance(c) { return 0.2126 * _lin(c.r) + 0.7152 * _lin(c.g) + 0.0722 * _lin(c.b); }
     // WCAG contrast between two opaque colours, 1:1 (equal) to 21:1 (black/white).
