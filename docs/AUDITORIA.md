@@ -46,7 +46,7 @@ proposta, o risco da mudança e como validar.
 - Proposta e risco: iguais ao A1. Teste: abrir o lançador, digitar e apagar
   rápido, instalar ou remover um app com ele aberto; log sem `TypeError`.
 
-**A3. Cada face do notch precisa ser registrada em 5 lugares**
+**A3. Cada face do notch precisa ser registrada em 5 lugares** ✅ corrigido: `ShellState.faces`
 - Onde: `ShellState.qml` (o modo, a largura, a altura, a duração do aviso e
   a lista `carasDePanel`), `TopShell.qml` (`panelesConTeclado`) e
   `NotchContent.qml` (a camada).

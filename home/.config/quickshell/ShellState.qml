@@ -169,14 +169,7 @@ Singleton {
         // notifFlashMs). The other callers pass a single argument, so ms arrives
         // undefined and the notch lasts exactly as long as it did.
         activityTimer.interval = (ms !== undefined && ms > 0) ? ms
-            : (kind === "track" || kind === "notif") ? 4200
-            : kind === "toast" ? 1600
-            : kind === "ws" ? 1100
-            : kind === "charge" ? 2200
-            : kind === "device" ? 2600
-            : kind === "profile" ? 2200
-            : kind === "gamesum" ? 9000
-            : 1800;
+            : (root.faces[kind] && root.faces[kind].ms) || 1800;
         // Covered does not count. The only one that gets here with a panel in
         // front is the "Copiado" receipt, and onPanelChanged starts its clock on
         // uncovering: that way it is read in full instead of arriving half spent.
@@ -190,21 +183,55 @@ Singleton {
     // —defined next to the MPRIS block— is what leaves the browser out.
     readonly property bool mediaLive: Media.player !== null && Media.player.isPlaying && Media.mediaDrives
 
+    // ═══════════════════════════ the notch's faces ═══════════════════════════
+    // Every face the notch can take, in ONE table: its width and height, how
+    // long it stays when it is a passing notice (ms), whether it is a panel
+    // (panel: gets the island gap, see notchGapDeCara) and whether it takes the
+    // keyboard (keys: TopShell gives the layer focus). Adding a face is one row
+    // here plus its layer in NotchContent.qml. These used to be five separate
+    // lists of ternaries over three files (audit A3, 2026-12-05), and a face
+    // missing from one of them got no height, no keyboard or no island gap.
+    readonly property var faces: ({
+        // panels
+        launcher:  { w: 660,  h: root.launcherH, panel: true, keys: true },
+        btpair:    { w: 470,  h: BluetoothPairing.btKind === "display" ? 96 : 112, panel: true },
+        overview:  { w: root.ovW, h: root.ovH, panel: true, keys: true },
+        control:   { w: 880,  h: 420, panel: true },
+        system:    { w: 920,  h: 420, panel: true, keys: true },
+        network:   { w: 470,  h: 412, panel: true, keys: true },
+        bluetooth: { w: 470,  h: 412, panel: true, keys: true },
+        power:     { w: 520,  h: 158, panel: true, keys: true },
+        display:   { w: 560,  h: 158, panel: true, keys: true },
+        calendar:  { w: 350,  h: 320, panel: true, keys: true },
+        // 53 columns of 9 px with 2 of air = 581, plus the weekday initials and
+        // the margin: the whole year cannot get narrower without shrinking the
+        // square, and below 9 px you can no longer tell which is which.
+        github:    { w: 640,  h: 318, panel: true, keys: true },
+        // passing notices
+        notif:     { w: 430,  h: 66, ms: 4200 },
+        toast:     { w: 330,  h: 44, ms: 1600 },
+        ws:        { w: 220,  h: 44, ms: 1100 },
+        charge:    { w: 260,  h: 46, ms: 2200 },
+        device:    { w: 340,  h: 46, ms: 2600 },
+        profile:   { w: 320,  h: 46, ms: 2200 },
+        gamesum:   { w: 470,  h: 72, ms: 9000 },
+        track:     { w: 400,  h: 52, ms: 4200 },
+        activity:  { w: 330,  h: 42, ms: 1800 },   // the OSD: volume, brightness
+        // resting
+        peek:      { w: 380,  h: 44 },
+        media:     { w: root.mediaW, h: root.bandH },
+        idle:      { w: root.idleW,  h: root.bandH }
+    })
+    function face(m) { return root.faces[m] || root.faces.idle; }
+
     // btpair goes AHEAD of the open panel, and it is the only face that breaks
     // that rule. It is not a notice: it is a question with an expiry, with a
     // device waiting on the other side. If it stayed behind whatever panel you
     // had open, the pairing would expire without you ever seeing it.
     readonly property string mode: BluetoothPairing.btAsking ? "btpair"
         : panel !== "" ? panel
-        : activity === "notif" ? "notif"
-        : activity === "toast" ? "toast"
-        : activity === "track" ? "track"
-        : activity === "ws" ? "ws"
-        : activity === "charge" ? "charge"
-        : activity === "device" ? "device"
-        : activity === "profile" ? "profile"
-        : activity === "gamesum" ? "gamesum"
-        : activity !== "" ? "activity"
+        // a notice with its own face in `faces`, else the plain OSD face
+        : activity !== "" ? (root.faces[activity] && !root.faces[activity].panel ? activity : "activity")
         : hovered ? "peek"
         : mediaLive ? "media" : "idle"
 
@@ -231,30 +258,7 @@ Singleton {
         const s = root.focusedScreen;
         return (s && s.width > 0) ? Math.max(220, s.width - 96) : 100000;
     }
-    readonly property int notchWWanted: mode === "launcher" ? 660
-        : mode === "btpair" ? 470
-        : mode === "overview" ? ovW
-        : mode === "control" ? 880
-        : mode === "system" ? 920
-        : mode === "network" || mode === "bluetooth" ? 470
-        : mode === "power" ? 520
-        : mode === "display" ? 560
-        : mode === "calendar" ? 350
-        // 53 columns of 9 px with 2 of air = 581, plus the column of weekday
-        // initials and the margin. The whole year cannot get narrower without
-        // shrinking the square, and below 9 px you can no longer tell which is which.
-        : mode === "github" ? 640
-        : mode === "notif" ? 430
-        : mode === "toast" ? 330
-        : mode === "ws" ? 220
-        : mode === "charge" ? 260
-        : mode === "device" ? 340
-        : mode === "profile" ? 320
-        : mode === "gamesum" ? 470
-        : mode === "track" ? 400
-        : mode === "peek" ? 380
-        : mode === "activity" ? 330
-        : mode === "media" ? root.mediaW : root.idleW
+    readonly property int notchWWanted: root.face(root.mode).w
 
     readonly property int mediaW: 268
 
@@ -301,7 +305,7 @@ Singleton {
         // swallows the shortfall and clips the last row right at its rounded
         // corners — it shows most with a single result.
         // The island gap is NO longer added here: notchH adds it for all the
-        // panel faces at once (see the carasDePanel block).
+        // panel faces at once (`panel: true` in the faces table).
         return root.launcherChrome + calc + favs + rows + vacio;
     }
 
@@ -329,33 +333,11 @@ Singleton {
     // fillHeight spacers swallowed the 4 px; it was an inconsistency waiting for
     // someone to remove a spacer. Now there is a single list and it lives here,
     // so adding a panel face does not rely on remembering.
-    readonly property var carasDePanel: ["launcher", "btpair", "overview", "control", "system",
-                                         "network", "bluetooth", "power", "display", "calendar", "github"]
-    readonly property int notchGapDeCara: root.carasDePanel.indexOf(root.mode) >= 0 ? root.notchTopGap : 0
+    readonly property int notchGapDeCara: root.face(root.mode).panel ? root.notchTopGap : 0
 
     readonly property int notchH: root.notchBaseH + root.notchGapDeCara
 
-    readonly property int notchBaseH: mode === "launcher" ? launcherH
-        : mode === "btpair" ? (BluetoothPairing.btKind === "display" ? 96 : 112)
-        : mode === "overview" ? ovH
-        : mode === "control" ? 420
-        : mode === "system" ? 420
-        : mode === "network" || mode === "bluetooth" ? 412
-        : mode === "power" ? 158
-        : mode === "display" ? 158
-        : mode === "calendar" ? 320
-        : mode === "github" ? 318
-        : mode === "notif" ? 66
-        : mode === "toast" ? 44
-        : mode === "ws" ? 44
-        : mode === "charge" ? 46
-        : mode === "device" ? 46
-        : mode === "profile" ? 46
-        : mode === "gamesum" ? 72
-        : mode === "track" ? 52
-        : mode === "peek" ? 44
-        : mode === "activity" ? 42
-        : bandH
+    readonly property int notchBaseH: root.face(root.mode).h
 
     // ═════════════════════════ workspace overview ══════════════════════════
     // The overview grid (OverviewPanel.qml) sizes ITSELF from the monitor: each
@@ -606,5 +588,4 @@ Singleton {
     // a background job asking for a look. Clicking it runs COMMAND, if any.
     property string notchDot: ""        // a colour; "" = off
     property string notchDotCmd: ""
-
 }

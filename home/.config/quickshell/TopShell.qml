@@ -64,12 +64,14 @@ Scope {
 
     property bool shown: true
 
-    // The panels that ask for the keyboard. It lives up here because it governs
-    // TWO things that had to go together and did not: the layer's
-    // keyboardFocus and the re-arming of the "click outside = close" grab.
-    readonly property var panelesConTeclado: ["launcher", "power", "display", "network", "bluetooth",
-                                              "overview", "system", "calendar", "github"]
-    readonly property bool pideTeclado: root.panelesConTeclado.indexOf(ShellState.panel) >= 0
+    // Whether the open panel asks for the keyboard (`keys` in ShellState.faces).
+    // It lives up here because it governs TWO things that had to go together:
+    // the layer's keyboardFocus and the re-arming of the "click outside =
+    // close" grab.
+    readonly property bool pideTeclado: {
+        const f = ShellState.faces[ShellState.panel];
+        return !!(f && f.keys);
+    }
 
     // see the note on HyprlandFocusGrab further down
     property bool grabArmed: false
@@ -304,7 +306,7 @@ Scope {
             // did not close the panel and you were trapped inside. With OnDemand
             // it is the grab itself that forces the keyboard focus, and clicking
             // outside cancels it and the panel closes.
-            // The list lives up top, in root.panelesConTeclado: it was written
+            // The rule lives up top, in root.pideTeclado (ShellState.faces): it was written
             // twice -here and, in effect, in the head of whoever touched the
             // grab's re-arming- and both were the same rule. A single source.
             WlrLayershell.keyboardFocus: (win.primary && root.pideTeclado)
