@@ -11,6 +11,7 @@
 // `sddm-thyx.sh layout pocket` (metadata.desktop MainScript).
 import QtQuick 2.15
 import QtQuick.Effects
+import QtQuick.Layouts
 
 Rectangle {
     id: root
@@ -31,6 +32,24 @@ Rectangle {
     readonly property color accent: c("LoginButtonBackgroundColor", "#7aa2f7")
     readonly property color ink: c("PasswordFieldTextColor", "#ffffff")
     readonly property color soft: c("SystemButtonsIconsColor", "#c0c0c0")
+    // The lock screen's own choices (Settings > Appearance > Lock), written by
+    // login-pywal.sh as Pocket* keys so this face matches LockFace.qml.
+    // Absent keys keep the login's original look.
+    function flag(key, fallback) { const v = String(c(key, fallback)); return v === "true"; }
+    readonly property string cpos: ["left", "center", "right"].indexOf(String(c("PocketClockPos", "left"))) >= 0 ? String(c("PocketClockPos", "left")) : "left"
+    readonly property int calign: cpos === "center" ? Qt.AlignHCenter : cpos === "right" ? Qt.AlignRight : Qt.AlignLeft
+    readonly property real clockScale: Math.max(40, Math.min(200, Number(c("PocketClockSize", 100)))) / 100
+    readonly property int clockWeight: ({ light: Font.Light, regular: Font.Normal, bold: Font.Bold })[String(c("PocketClockWeight", "black"))] ?? Font.Black
+    readonly property color clockInk: String(c("PocketClockColor", "")) === "accent" ? accent
+        : String(c("PocketClockColor", "")) === "white" ? "#ffffff" : c("TimeTextColor", "#ffffff")
+    readonly property string clockFamily: String(c("PocketClockFont", "")) !== "" ? String(c("PocketClockFont", "")) : family
+    readonly property bool showDate: flag("PocketShowDate", "true")
+    readonly property bool datePill: flag("PocketDatePill", "false")
+    readonly property string message: String(c("PocketMessage", ""))
+    readonly property bool showName: flag("PocketShowName", "true")
+    readonly property bool showPower: flag("PocketShowPower", "true")
+    readonly property bool boxField: String(c("PocketFieldStyle", "line")) === "box"
+    readonly property bool shade: flag("PocketShade", "true")
 
     // ── users and sessions, read off SDDM's models ──
     property int userIndex: userModel.lastIndex >= 0 ? userModel.lastIndex : 0
@@ -96,6 +115,7 @@ Rectangle {
     }
     Rectangle {
         anchors.fill: parent
+        visible: root.shade
         gradient: Gradient {
             orientation: Gradient.Vertical
             GradientStop { position: 0.0; color: Qt.rgba(0, 0, 0, 0.35) }
@@ -104,27 +124,59 @@ Rectangle {
         }
     }
 
-    // ── clock, top-left ──
-    Column {
+    // ── clock: left, centred or right (like the lock screen) ──
+    // A ColumnLayout, not a Column: right/centre alignment of a Column's
+    // children fights its width, which comes from those same children.
+    ColumnLayout {
         id: clockCol
-        x: 104 * root.u
+        x: root.cpos === "center" ? (root.width - width) / 2
+         : root.cpos === "right" ? root.width - width - 104 * root.u : 104 * root.u
         // PocketClockY / PocketFormY: % of the screen, written by login-pywal.sh
         // from the lock screen's settings (absent = these defaults).
         y: c("PocketClockY", "") !== "" ? root.height * Number(c("PocketClockY", "0")) / 100 : 72 * root.u
         spacing: 10 * root.u
         Text {
             id: clock
-            color: c("TimeTextColor", "#ffffff")
-            font { family: root.family; pixelSize: 132 * root.u; weight: Font.Black; letterSpacing: 2 * root.u }
+            Layout.alignment: root.calign
+            color: root.clockInk
+            font { family: root.clockFamily; pixelSize: 132 * root.u * root.clockScale; weight: root.clockWeight; letterSpacing: 2 * root.u }
         }
-        Row {
-            spacing: 14 * root.u
-            Rectangle { width: 30 * root.u; height: 2; color: c("DateTextColor", "#aaaaaa"); anchors.verticalCenter: parent.verticalCenter; opacity: 0.8 }
-            Text {
-                id: date
-                color: c("DateTextColor", "#aaaaaa")
-                font { family: root.family; pixelSize: 19 * root.u; weight: Font.DemiBold; letterSpacing: 4 * root.u; capitalization: Font.AllUppercase }
+        // the date, plain or in a soft capsule
+        Item {
+            visible: root.showDate
+            Layout.alignment: root.calign
+            Layout.topMargin: root.datePill ? 6 * root.u : 0
+            implicitWidth: dateRow.implicitWidth
+            implicitHeight: dateRow.implicitHeight
+            Rectangle {
+                anchors.fill: parent
+                visible: root.datePill
+                radius: height / 2
+                color: Qt.rgba(root.ink.r, root.ink.g, root.ink.b, 0.12)
             }
+            Row {
+                id: dateRow
+                leftPadding: root.datePill ? 20 * root.u : 0
+                rightPadding: root.datePill ? 20 * root.u : 0
+                topPadding: root.datePill ? 9 * root.u : 0
+                bottomPadding: root.datePill ? 9 * root.u : 0
+                spacing: 14 * root.u
+                Rectangle { visible: root.cpos === "left" && !root.datePill; width: 30 * root.u; height: 2; color: c("DateTextColor", "#aaaaaa"); anchors.verticalCenter: parent.verticalCenter; opacity: 0.8 }
+                Text {
+                    id: date
+                    color: c("DateTextColor", "#aaaaaa")
+                    font { family: root.family; pixelSize: 19 * root.u; weight: Font.DemiBold; letterSpacing: 4 * root.u; capitalization: Font.AllUppercase }
+                }
+            }
+        }
+        // your own line (Settings > Lock > message)
+        Text {
+            visible: root.message !== ""
+            Layout.alignment: root.calign
+            topPadding: 10 * root.u
+            text: root.message
+            color: root.ink
+            font { family: root.family; pixelSize: 24 * root.u; weight: Font.Medium; letterSpacing: 1 * root.u }
         }
     }
     Timer {
@@ -149,6 +201,7 @@ Rectangle {
         spacing: 20 * root.u
 
         Text {
+            visible: root.showName || root.users.length > 1
             width: parent.width
             horizontalAlignment: root.centred ? Text.AlignHCenter : root.onRight ? Text.AlignRight : Text.AlignLeft
             text: root.user.real || root.user.name
@@ -166,7 +219,19 @@ Rectangle {
         Item {
             id: field
             width: parent.width
-            height: 44 * root.u
+            height: (root.boxField ? 52 : 44) * root.u
+            // "box": a rounded glass box instead of the underline
+            Rectangle {
+                anchors.fill: parent
+                anchors.leftMargin: -14 * root.u
+                anchors.rightMargin: -10 * root.u
+                visible: root.boxField
+                radius: 14 * root.u
+                color: Qt.rgba(root.ink.r, root.ink.g, root.ink.b, 0.08)
+                border.width: Math.max(1, 1.5 * root.u)
+                border.color: root.errorText !== "" ? "#ff6b6b" : (pw.activeFocus ? root.accent : Qt.rgba(root.ink.r, root.ink.g, root.ink.b, 0.18))
+                Behavior on border.color { ColorAnimation { duration: 160 } }
+            }
             property real dx: 0
             transform: Translate { x: field.dx }
             SequentialAnimation {
@@ -184,7 +249,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 echoMode: TextInput.Password
                 horizontalAlignment: root.centred ? TextInput.AlignHCenter : TextInput.AlignLeft
-                passwordCharacter: "✦"
+                passwordCharacter: String(c("PocketChar", "✦")) || "✦"
                 color: root.ink
                 font { family: root.family; pixelSize: 20 * root.u; letterSpacing: 6 * root.u }
                 focus: true
@@ -213,6 +278,7 @@ Rectangle {
                 MouseArea { id: arrowMa; anchors.fill: parent; anchors.margins: -8; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.login() }
             }
             Rectangle {
+                visible: !root.boxField
                 anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
                 height: 2
                 radius: 1
@@ -257,6 +323,7 @@ Rectangle {
 
     // ── power, the opposite bottom corner ──
     Row {
+        visible: root.showPower
         x: root.onRight ? 104 * root.u : root.width - width - 58 * root.u
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 72 * root.u

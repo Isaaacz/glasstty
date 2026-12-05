@@ -38,7 +38,12 @@ Singleton {
     // What has to run after applying, by group.
     readonly property var effectKeys: ["windowRounding", "winOpacity", "winOpacityInactive", "termOpacity",
         "winBlur", "winGaps", "borderWidth", "winShadow", "animations", "animSpeed"]
-    readonly property var loginKeys: ["lockBlur", "lockDim", "lockClockY", "lock12h", "lockSide", "lockFormY"]
+    // Lock options the login screen copies (login-pywal.sh -> theme.conf ->
+    // sddm/PocketLogin.qml), so it draws the same face as the lock screen.
+    readonly property var loginKeys: ["lockBlur", "lockDim", "lockClockY", "lock12h", "lockSide", "lockFormY",
+        "lockClockPos", "lockClockSize", "lockClockWeight", "lockClockColor", "lockClockFont",
+        "lockShowDate", "lockDatePill", "lockMessage", "lockShowName", "lockShowPower",
+        "lockChar", "lockFieldStyle", "lockShade"]
     readonly property var paletteKeys: ["colorMode", "manualAccent", "manualBg"]
 
     property var v: ({})              // the values the controls show (= Config while open)

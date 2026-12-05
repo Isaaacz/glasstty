@@ -39,6 +39,26 @@ side=$(jq -r '.lockSide // ""' "$cfg" 2>/dev/null); [[ "$side" =~ ^(left|right|c
 h12=$(jq -r '.lock12h // false' "$cfg" 2>/dev/null)
 cy=$(jq -r '.lockClockY // -1' "$cfg" 2>/dev/null); [[ "$cy" =~ ^[0-9]+$ ]] || cy=""
 fy=$(jq -r '.lockFormY // -1' "$cfg" 2>/dev/null); [[ "$fy" =~ ^[0-9]+$ ]] || fy=""
+# The rest of Settings > Appearance > Lock, so the login draws the same face
+# (PocketLogin.qml reads these Pocket* keys; absent = its old defaults).
+# One jq call; quotes and newlines are dropped, theme.conf values are quoted.
+lockkeys=$(jq -r '[
+    "PocketClockPos=" + (.lockClockPos // ""),
+    "PocketClockSize=" + ((.lockClockSize // "") | tostring),
+    "PocketClockWeight=" + (.lockClockWeight // ""),
+    "PocketClockColor=" + (.lockClockColor // ""),
+    "PocketClockFont=" + (.lockClockFont // ""),
+    "PocketShowDate=" + ((.lockShowDate | if . == null then true else . end) | tostring),
+    "PocketDatePill=" + ((.lockDatePill | if . == null then false else . end) | tostring),
+    "PocketMessage=" + (.lockMessage // ""),
+    "PocketShowName=" + ((.lockShowName | if . == null then true else . end) | tostring),
+    "PocketShowPower=" + ((.lockShowPower | if . == null then true else . end) | tostring),
+    "PocketChar=" + (.lockChar // ""),
+    "PocketFieldStyle=" + (.lockFieldStyle // ""),
+    "PocketShade=" + ((.lockShade | if . == null then true else . end) | tostring)
+  ] | .[]' "$cfg" 2>/dev/null | tr -d '"' | while IFS='=' read -r k v; do
+    [ -n "$v" ] && printf '%s="%s"\n' "$k" "$v"
+  done)
 thyx_blur=0
 if [ "$pct" -lt 0 ]; then pct=80; thyx_blur=0.15; fi
 blur=()
@@ -64,6 +84,7 @@ tmp="$theme/theme.conf.tmp"
     [ "$h12" = true ] && echo 'HourFormat="h:mm"'
     [ -n "$cy" ] && echo "PocketClockY=\"$cy\""
     [ -n "$fy" ] && echo "PocketFormY=\"$fy\""
+    [ -n "$lockkeys" ] && printf '%s\n' "$lockkeys"
     echo 'AutoFingerprintOnLoad=false'
 } | awk -F= '
     /^\[/ { if (!sec) { print; sec=1 } ; next }
