@@ -221,144 +221,19 @@ Item {
             // re-read if you change it in GNOME's settings.
             // Folded: the picture as big as the album cover, and under it the
             // name, the user and the distro.
-            Item {
+            ProfileCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 // shrinks away as the list grows in (see the list's twin cap)
                 Layout.maximumHeight: rcol.height * (1 - root.notifT)
                 visible: root.notifT < 0.999
                 opacity: 1 - root.notifT
-                clip: true
-                id: bigBox
-
-                // uptime, kernel and the hour (for the greeting), re-read each
-                // time the Centre opens
-                property string uptime: ""
-                property string kernel: ""
-                property int hour: new Date().getHours()
-                Process {
-                    id: sysInfo
-                    running: root.opened
-                    command: ["sh", "-c", "cut -d. -f1 /proc/uptime; uname -r | cut -d- -f1"]
-                    stdout: StdioCollector {
-                        onStreamFinished: {
-                            const l = this.text.split("\n");
-                            const sec = parseInt(l[0]) || 0, h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
-                            bigBox.uptime = h > 0 ? h + " h " + m + " min" : m + " min";
-                            bigBox.kernel = (l[1] || "").trim();
-                            bigBox.hour = new Date().getHours();
-                        }
-                    }
-                }
-
-                ColumnLayout {
-                    id: bigProfile
-                    anchors.centerIn: parent
-                    width: parent.width
-                    spacing: 3
-                    scale: 1 - 0.12 * root.notifT
-                    Text {
-                        Layout.fillWidth: true
-                        Layout.bottomMargin: 8
-                        horizontalAlignment: Text.AlignHCenter
-                        text: I18n.tr(bigBox.hour < 5 ? "Buenas noches" : bigBox.hour < 12 ? "Buenos días"
-                            : bigBox.hour < 19 ? "Buenas tardes" : "Buenas noches")
-                        color: Colors.accentInk
-                        font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS; font.weight: Font.Medium
-                        font.letterSpacing: 0.4
-                    }
-                    ClippingRectangle {
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.preferredWidth: 124
-                        Layout.preferredHeight: 124
-                        Layout.bottomMargin: 12
-                        radius: 62
-                        color: Colors.fill3
-                        border.width: 2
-                        border.color: Colors.accentA(0.55)
-                        Image {
-                            id: bigAvatar
-                            anchors.fill: parent
-                            source: "file://" + profile.avatar
-                            fillMode: Image.PreserveAspectCrop
-                            sourceSize.width: 256
-                            sourceSize.height: 256
-                            asynchronous: true
-                            cache: false
-                        }
-                        Text {
-                            anchors.centerIn: parent
-                            visible: bigAvatar.status !== Image.Ready
-                            text: (profile.fullName || profile.user).charAt(0).toUpperCase()
-                            color: Colors.accent
-                            font.family: Appearance.fontUI; font.pixelSize: 44; font.weight: Font.DemiBold
-                        }
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        text: profile.fullName || profile.user
-                        color: Colors.label
-                        font.family: Appearance.fontUI; font.pixelSize: Appearance.fsL; font.weight: Font.DemiBold
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        text: "@" + profile.user
-                        color: Colors.label2
-                        font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        visible: profile.distro !== ""
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        text: profile.distro
-                        color: Colors.label3
-                        font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS
-                    }
-                    // little facts about the machine
-                    Row {
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.topMargin: 10
-                        spacing: 6
-                        Repeater {
-                            model: [
-                                { icon: "󰔟", text: bigBox.uptime },
-                                { icon: "󰌽", text: bigBox.kernel }
-                            ].filter(x => x.text !== "")
-                            Rectangle {
-                                required property var modelData
-                                implicitWidth: factRow.implicitWidth + 18
-                                implicitHeight: 24
-                                radius: 12
-                                color: Colors.fill3
-                                border.width: 1
-                                border.color: Colors.hairline
-                                Row {
-                                    id: factRow
-                                    anchors.centerIn: parent
-                                    spacing: 5
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData.icon
-                                        color: Colors.accentInk
-                                        font.family: Appearance.font; font.pixelSize: 12
-                                    }
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData.text
-                                        color: Colors.label2
-                                        font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXXS
-                                        font.features: ({ "tnum": 1 })
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                fullName: profile.fullName
+                user: profile.user
+                distro: profile.distro
+                avatar: profile.avatar
+                opened: root.opened
+                fold: root.notifT
                 PowerButton { anchors { top: parent.top; right: parent.right } }
             }
 
