@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.2.0 — 2026-12-06
 
 **Heads-up before you pull**
 - `~/.config/quickshell-rice.json` (your Settings) is no longer kept in the
