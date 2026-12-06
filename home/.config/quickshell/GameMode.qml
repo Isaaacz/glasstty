@@ -85,6 +85,7 @@ Singleton {
     // (Before, a mode left on stayed on forever after the game: 2026-11-28.)
     property bool steamGame: false
     property string gameName: ""
+    property string gameIcon: ""         // Steam's cached icon file, or ""
     property bool autoOn: false
     onSteamGameChanged: {
         if (!Config.gameAuto) return;
@@ -135,6 +136,7 @@ Singleton {
             onStreamFinished: {
                 const t = this.text.trim().split("\t");
                 if (t.length > 1 && t[1] !== "") root.gameName = t[1];
+                if (t.length > 2) root.gameIcon = t[2];
             }
         }
         onExited: function (code) { root.steamGame = code === 0; }
@@ -210,6 +212,7 @@ Singleton {
             Launcher.toast("󰂚", I18n.tr("{0} avisos mientras jugabas", missed));
         }
         root.gameName = "";
+        root.gameIcon = "";
     }
     // "1 h 12 min" / "48 min"
     function duration(mins) {

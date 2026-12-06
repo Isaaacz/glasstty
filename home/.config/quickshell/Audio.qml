@@ -81,10 +81,40 @@ Singleton {
     readonly property var streams: Pipewire.nodes.values.filter(n => n && n.isStream && n.isSink && n.audio)
     PwObjectTracker { objects: root.sinks.concat(root.streams) }
 
+    // A Windows game under Wine/Proton reaches Pipewire as its .exe run by
+    // wine-preloader ("falloutwHR.exe", no icon), and with Flatpak Steam its
+    // pid lives in the sandbox, so it cannot be traced to a Steam app. When a
+    // Steam game is running (GameMode, from Steam's reaper), the Wine stream
+    // is that game: its name and Steam's cached icon. Otherwise the .exe at
+    // least loses its extension.
+    function isWine(n) {
+        const p = (n && n.properties) || {};
+        return /wine|preloader/.test(String(p["application.process.binary"] || ""))
+            || /\.exe$/i.test(String(p["application.name"] || ""));
+    }
     function nodeLabel(n) {
         if (!n) return "";
         const p = n.properties || {};
+        if (n.isStream && root.isWine(n)) {
+            if (GameMode.steamGame && GameMode.gameName !== "") return GameMode.gameName;
+            return String(p["application.name"] || n.name || "").replace(/\.exe$/i, "");
+        }
         return p["application.name"] || n.nickname || n.description || n.name || "";
+    }
+    function nodeIcon(n) {
+        if (!n) return "";
+        const p = n.properties || {};
+        if (n.isStream && root.isWine(n))
+            return GameMode.steamGame && GameMode.gameIcon !== "" ? "file://" + GameMode.gameIcon : "";
+        const names = [p["application.icon-name"],
+                       String(p["application.process.binary"] || "").toLowerCase(),
+                       String(p["application.name"] || "").toLowerCase()];
+        for (const name of names) {
+            if (!name) continue;
+            const path = Quickshell.iconPath(name, true);
+            if (path) return path;
+        }
+        return "";
     }
     function setDefaultSink(n) { if (n) Pipewire.preferredDefaultAudioSink = n; }
 }

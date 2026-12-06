@@ -116,17 +116,7 @@ RowLayout {
                 required property var modelData
                 readonly property var props: app.modelData.properties || {}
                 readonly property bool ok: app.modelData.audio !== null
-                readonly property string iconPath: {
-                    const names = [app.props["application.icon-name"],
-                                   String(app.props["application.process.binary"] || "").toLowerCase(),
-                                   String(app.props["application.name"] || "").toLowerCase()];
-                    for (const n of names) {
-                        if (!n) continue;
-                        const p = Quickshell.iconPath(n, true);
-                        if (p) return p;
-                    }
-                    return "";
-                }
+                readonly property string iconPath: Audio.nodeIcon(app.modelData)
                 width: apps.width
                 implicitHeight: 58
                 radius: 12
@@ -146,7 +136,7 @@ RowLayout {
                     Text {
                         anchors.centerIn: parent
                         visible: app.iconPath === ""
-                        text: "󰝚"
+                        text: Audio.isWine(app.modelData) ? "󰊴" : "󰝚"
                         color: Colors.label3
                         font.family: Appearance.font; font.pixelSize: 20
                     }
@@ -166,8 +156,10 @@ RowLayout {
                         // what it is playing (a song, a tab, a call), when it says
                         Text {
                             Layout.fillWidth: true
-                            text: app.props["media.name"] && app.props["media.name"] !== Audio.nodeLabel(app.modelData)
-                                ? app.props["media.name"] : ""
+                            // (not the generic names apps give a stream)
+                            readonly property string what: String(app.props["media.name"] || "")
+                            text: what !== "" && what !== Audio.nodeLabel(app.modelData)
+                                && !/^(audio stream( #\d+)?|playback|output|audio|simple dsp)$/i.test(what) ? what : ""
                             elide: Text.ElideRight
                             color: Colors.label3
                             font.family: Appearance.fontUI; font.pixelSize: Appearance.fsXS
