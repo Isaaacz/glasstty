@@ -70,4 +70,21 @@ Singleton {
         sink.audio.volume = Math.max(0, Math.min(1.4, sink.audio.volume + dir * 0.02));
     }
     function toggleMute() { if (sink && sink.audio) sink.audio.muted = !sink.audio.muted; }
+
+    // ═══════════════════════ mixer (MixerPage.qml) ═══════════════════════
+    // Outputs (sound cards, HDMI, Bluetooth headphones) and the apps playing
+    // sound right now. A playback stream is a node that is a stream AND a
+    // sink (checked live: Stream/Input/Audio, a recording, is not a sink).
+    // Untracked nodes have no properties and an unbound volume, so both lists
+    // are tracked; it is a handful of nodes.
+    readonly property var sinks: Pipewire.nodes.values.filter(n => n && !n.isStream && n.isSink && n.audio)
+    readonly property var streams: Pipewire.nodes.values.filter(n => n && n.isStream && n.isSink && n.audio)
+    PwObjectTracker { objects: root.sinks.concat(root.streams) }
+
+    function nodeLabel(n) {
+        if (!n) return "";
+        const p = n.properties || {};
+        return p["application.name"] || n.nickname || n.description || n.name || "";
+    }
+    function setDefaultSink(n) { if (n) Pipewire.preferredDefaultAudioSink = n; }
 }

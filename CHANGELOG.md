@@ -18,6 +18,10 @@
   extras, `eza`, `bat`, `zoxide`, `fzf`. Re-run `./install-niri.sh`.
 
 **Added**
+- **Sound mixer:** a second click on the Control Centre's volume knob opens a
+  page with the general volume, the output it goes to (click another to switch)
+  and every app playing sound, each with its own volume and mute. Right-click
+  on the knob mutes. Also `qs ipc call notch mixer`.
 - **Cards from the notch:** `notch ok|warn|fail|info` shows a coloured card
   from the notch, with buttons that answer back to a script (`--yes`/`--no`),
   a click action (`--open`), `notch run` for a command's result and duration,

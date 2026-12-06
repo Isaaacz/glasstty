@@ -13,6 +13,7 @@ Item {
     property bool active: false        // drives the rail's vertical slider
     signal moved(real v)
     signal clicked()
+    signal rightClicked()
 
     implicitWidth: 52
     implicitHeight: 52
@@ -65,17 +66,21 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         property real y0: 0
         property real v0: 0
         property bool dragged: false
         onPressed: function (m) { y0 = m.y; v0 = knob.value; dragged = false; }
         onPositionChanged: function (m) {
-            if (!pressed) return;
+            if (!pressed || (pressedButtons & Qt.RightButton)) return;
             const dy = y0 - m.y;
             if (Math.abs(dy) > 3) dragged = true;
             if (dragged) knob.moved(Math.max(0, Math.min(100, v0 + dy * 0.8)));
         }
-        onReleased: if (!dragged) knob.clicked()
+        onReleased: function (m) {
+            if (dragged) return;
+            if (m.button === Qt.RightButton) knob.rightClicked(); else knob.clicked();
+        }
         onWheel: function (w) {
             const step = (w.angleDelta.y > 0 ? 5 : -5);
             knob.moved(Math.max(0, Math.min(100, knob.value + step)));

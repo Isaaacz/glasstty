@@ -23,7 +23,7 @@ import Quickshell.Services.Pipewire
 
 Item {
     id: root
-    property int page: 0                 // 0 painel · 1 wallpapers · 2 sistema · 3 cores · 4 rices · 5 an extra of sistema
+    property int page: 0                 // 0 painel · 1 wallpapers · 2 sistema · 3 cores · 4 rices · 5 an extra of sistema · 6 mixer
     property int extra: 0                // which extra page 5 shows (index in extrasModel)
     readonly property bool opened: ShellState.panel === "control"
     property bool powerDrawer: false
@@ -1298,6 +1298,9 @@ Item {
                     }
                 }
             }
+
+            // ── 6: sound mixer (opened from the volume knob; see MixerPage.qml) ──
+            MixerPage {}
         }
 
         Rectangle { Layout.fillHeight: true; width: 1; color: Colors.hairline }
@@ -1335,7 +1338,10 @@ Item {
                 muted: Audio.muted
                 active: root.rail === "vol"
                 onMoved: function (v) { Audio.setVolume(v); }
-                onClicked: if (root.rail === "vol") Audio.toggleMute(); else root.rail = "vol"
+                // First click: the volume takes the rail's slider. Second: the
+                // mixer, per app (and back out of it). Right-click mutes.
+                onClicked: if (root.rail !== "vol") root.rail = "vol"; else root.page = root.page === 6 ? 0 : 6
+                onRightClicked: Audio.toggleMute()
             }
             Knob {
                 Layout.alignment: Qt.AlignHCenter

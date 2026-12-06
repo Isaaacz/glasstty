@@ -558,6 +558,7 @@ var en = {
     "Restablecer": "Reset",
     "Retardo del hover": "Hover delay",
     "Revisa el perfil empresarial": "Check the enterprise profile",
+    "Ningún programa está reproduciendo sonido": "No app is playing sound",
     "Salida": "Output",
     "Salir": "Log out",
     "Salud": "Health",

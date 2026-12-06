@@ -132,9 +132,11 @@ Scope {
         function control(): void { ShellState.togglePanel("control"); }
         // The Control Centre straight on a page: 0 painel, 1 wallpapers, 2 sistema, 3 cores.
         function controlPage(n: int): void {
-            ShellState.controlPage = Math.max(0, Math.min(4, n));
+            ShellState.controlPage = n === 6 ? 6 : Math.max(0, Math.min(4, n));   // 5 needs an extra: see extra()
             if (ShellState.panel !== "control") ShellState.togglePanel("control");
         }
+        // The Control Centre straight on the sound mixer (MixerPage.qml).
+        function mixer(): void { controlPage(6); }
         // The Control Centre straight on an extra of the Sistema page: a QML
         // file in ~/.local/share/glasstty/extras/, named without ".qml".
         function extra(name: string): void {
