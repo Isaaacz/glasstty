@@ -51,6 +51,9 @@ Singleton {
         id: sysstatsProc
         command: [ShellState.home + "/.config/quickshell/scripts/sysstats.sh"]
         running: true
+        stdinEnabled: true
+        // Tell the script its speed as soon as it is up (a relaunch starts fast).
+        onStarted: sysstatsProc.write(root.watched ? "fast\n" : "slow\n")
         // Relaunch with a 2 s breather. The breather matters: if the script
         // were really broken (a syntax error, a missing binary) without it we
         // would enter a relaunch loop at full speed, which is exactly what you
@@ -87,6 +90,13 @@ Singleton {
             }
         }
     }
+
+    // Audit B3: the full sample (a dozen forks) only every 1.5 s while
+    // something on screen shows these numbers; otherwise every 6 s. Battery
+    // and AC stay at 1.5 s either way (see sysstats.sh).
+    readonly property bool watched: ShellState.panel === "control"
+        || ShellState.panel === "system" || GameMode.overlayOn
+    onWatchedChanged: if (sysstatsProc.running) sysstatsProc.write(root.watched ? "fast\n" : "slow\n")
 
     // Companion to the onExited above. Outside the Process on purpose: a Timer
     // inside the very object being restarted is fragile.

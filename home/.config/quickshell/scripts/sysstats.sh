@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# Emits every ~1.5 s:
+# Emits a line every ~1.5 s:
 # cpu mem bat ac bright vol muted nightlight disk mem_used_kib mem_total_kib
 # disk_used_bytes disk_total_bytes cpu_temp_mC load1 uptime_s cpu_threads
 #
 # The first nine fields are the shell's historical contract. The rest feed the
 # performance panel without opening another parallel polling loop.
+#
+# Two speeds (audit B3). SystemStats.qml writes "fast" or "slow" to our stdin:
+# fast while something shows these numbers (Control Centre, system panel, game
+# overlay), slow otherwise. Slow keeps the 1.5 s line but only takes the full
+# sample (the awk/df forks) every fourth tick; battery and AC are read every
+# tick with builtins, so the charge face and the low-battery notice stay quick.
 pt=0; pi=0
 threads=$(getconf _NPROCESSORS_ONLN 2>/dev/null); [ -z "$threads" ] && threads=1
 
@@ -39,7 +45,20 @@ done
 # With the class pinned, no panel means no reading, `br` stays at -1 and the
 # slider disappears.
 br=$(brightnessctl -c backlight -m 2>/dev/null | awk -F, 'NR==1{gsub("%","",$4); print $4}'); [ -z "$br" ] && br=-1
+mode=fast; tick=0
+bat=-1; ac=0
 while true; do
+  # Battery / AC: every tick, with `read` (a builtin, no fork).
+  bat=-1; ac=""
+  for f in /sys/class/power_supply/BAT*/capacity; do [ -r "$f" ] && read -r bat < "$f" && break; done
+  for f in /sys/class/power_supply/A[CD]*/online; do [ -r "$f" ] && read -r ac < "$f" && break; done
+  [ -z "$bat" ] && bat=-1; [ -z "$ac" ] && ac=0
+  # Without a battery there is no AC*/ADP* to read, and the `ac=0` fallback
+  # literally means "running on battery": a tower plugged into the wall was
+  # described as an unplugged laptop. With no battery, mains power is a fact.
+  [ "$bat" -lt 0 ] && ac=1
+
+  if [ "$mode" = fast ] || [ $((tick % 4)) -eq 0 ]; then
   # CPU
   read -r _ u ni sy idl io ir sq _ < /proc/stat
   tot=$((u+ni+sy+idl+io+ir+sq)); idle=$((idl+io))
@@ -57,15 +76,6 @@ while true; do
   else
     mt=0; mu=0; mem=0
   fi
-  # Battery / AC
-  bat=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1); [ -z "$bat" ] && bat=-1
-  ac=$(cat /sys/class/power_supply/A[CD]*/online 2>/dev/null | head -1); [ -z "$ac" ] && ac=0
-  # Without a battery there is no AC*/ADP* to read, and the `ac=0` fallback
-  # literally means "running on battery": a tower plugged into the wall was
-  # described as an unplugged laptop. It does not show today because everything
-  # that paints the power state requires `bat >= 0`, but it is a FALSE value
-  # waiting for someone to read it. With no battery, mains power is a fact.
-  [ "$bat" -lt 0 ] && ac=1
   # Volume/mute and night light: fixed placeholders. Nobody reads them from here —
   # volume and mute come from the native Pipewire binding in ShellState and the
   # night light from its own toggle. The columns are kept so as not to shift
@@ -89,6 +99,16 @@ while true; do
 
   load1=$(awk '{print $1}' /proc/loadavg)
   up=$(awk '{print int($1)}' /proc/uptime)
+  fi
   echo "$cpu $mem $bat $ac $br $vol $mut $nl $dsk $mu $mt $du $ds $temp $load1 $up $threads"
-  sleep 1.5
+  tick=$((tick + 1))
+  # The wait doubles as the mode channel. A timeout (status > 128) is the
+  # normal case; a line switches mode and samples right away; EOF (stdin
+  # closed, e.g. run by hand with </dev/null) falls back to a plain sleep so
+  # it never spins.
+  if read -r -t 1.5 msg; then
+    case "$msg" in fast|slow) mode=$msg; tick=0 ;; esac
+  elif [ $? -le 128 ]; then
+    sleep 1.5
+  fi
 done
