@@ -68,9 +68,42 @@ Singleton {
         ? String(player.trackArtUrl) : ""
     ColorQuantizer {
         id: mediaQuantizer
-        source: root.mediaArtUrl
+        source: root.artRemote ? root.artLocal : root.mediaArtUrl
         depth: 3
         rescaleSize: 48
+    }
+
+    // Audit B4/B5: ColorQuantizer only reads LOCAL files. Handed Spotify's
+    // https://i.scdn.co/... cover it logged "No file name specified" plus
+    // "Failed to load image" and the music accent never followed the cover.
+    // So a remote cover is downloaded once into ~/.cache/quickshell/art (named
+    // by the URL's md5, the 60 newest kept) and the quantizer reads that copy;
+    // while it downloads, the source stays empty, which is silent.
+    readonly property bool artRemote: /^https?:\/\//.test(root.mediaArtUrl)
+    property string artLocal: ""
+    property string artFetching: ""
+    function fetchArt() {
+        root.artLocal = "";
+        if (!root.artRemote || artFetch.running) return;
+        root.artFetching = root.mediaArtUrl;
+        artFetch.command = ["sh", "-c",
+            'd="${1:?}"; f="$d/${2:?}"; mkdir -p "$d" || exit 1; '
+            + 'if [ ! -s "$f" ]; then curl -fsL --max-time 8 -o "$f.part" "$3" && mv "$f.part" "$f" || { rm -f "$f.part"; exit 1; }; fi; '
+            + 'ls -t "$d" | tail -n +61 | while read -r o; do rm -f "${d:?}/${o:?}"; done; printf %s "$f"',
+            "sh", ShellState.home + "/.cache/quickshell/art", Qt.md5(root.mediaArtUrl), root.mediaArtUrl];
+        artFetch.running = true;
+    }
+    onMediaArtUrlChanged: root.fetchArt()
+    Component.onCompleted: root.fetchArt()
+    Process {
+        id: artFetch
+        stdout: StdioCollector { id: artOut }
+        onExited: function (code) {
+            // The track may have changed while we downloaded: fetch again.
+            if (root.artFetching !== root.mediaArtUrl) { root.fetchArt(); return; }
+            const f = artOut.text.trim();
+            root.artLocal = code === 0 && f.length > 0 ? "file://" + f : "";
+        }
     }
     function mediaHsl(c) {
         const r = Number(c.r), g = Number(c.g), b = Number(c.b);
