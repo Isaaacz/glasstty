@@ -95,7 +95,7 @@ proposta, o risco da mudança e como validar.
   de trabalho (`BarWorkspaces`, 1264 → 853), e do `LauncherPanel` as linhas
   dos quatro modos sobre uma base `LauncherRow` (1152 → 826).
 
-**M3. Um erro de sintaxe em qualquer singleton derruba o shell inteiro**
+**M3. Um erro de sintaxe em qualquer singleton derruba o shell inteiro** ✅ hook opcional (`tests/pre-commit`)
 - Onde: visto no log ao editar o `Energy.qml`. Um erro de sintaxe derrubou
   em cascata os singletons e o `TopShell` ("Type X unavailable"), e a barra
   e o notch sumiram até a correção.
@@ -133,20 +133,20 @@ proposta, o risco da mudança e como validar.
 - Proposta: tirar os imports sem uso de todos os singletons divididos.
   Risco: baixo. Teste: `qml-check`.
 
-**B3. `sysstats.sh` roda sempre, a cada 1,5 s**
+**B3. `sysstats.sh` roda sempre, a cada 1,5 s** ✅ amostra completa a cada 6 s quando nada mostra os números
 - Onde: `scripts/sysstats.sh`, com uns 12 processos por volta (`sensors`,
   `wpctl`, `awk`…), mesmo com a Central fechada.
 - Impacto medido: pequeno (0,1% de CPU). Fica anotado para notebooks mais
   fracos.
 - Proposta: um intervalo maior quando nada estiver mostrando esses números.
 
-**B4. `QFSFileEngine::open: No file name specified`**
+**B4. `QFSFileEngine::open: No file name specified`** ✅ era a capa remota (ver B5)
 - Onde: aparece 2 vezes no log; algum `FileView` recebe um caminho vazio por
   um instante.
 - Proposta: localizar a origem (provavelmente um `path` que depende de um
   valor ainda não carregado) e só definir o caminho quando ele existir.
 
-**B5. Capas remotas do Spotify**
+**B5. Capas remotas do Spotify** ✅ a capa é baixada para o cache antes
 - Onde: o `colorquantizer` não carrega capas `https://i.scdn.co/...` (log),
   então a cor da mídia não é extraída dessas capas.
 - Proposta: baixar a capa para o cache antes de extrair a cor.

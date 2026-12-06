@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# tests/pre-commit — optional git hook (audit M3): lints the QML before a
+# commit, so a syntax error is caught here instead of as a missing bar after
+# the hot reload. Only runs when the commit touches a .qml file, and only the
+# fast `lint` half of tests/qml-check.sh (the `load` half stays in CI).
+#
+# Install:   ln -s ../../tests/pre-commit .git/hooks/pre-commit
+# Skip once: git commit --no-verify
+#
+# Uses a local qmllint + qs when there are; otherwise the glasstty-qml podman
+# image (see tests/Containerfile.qml). With neither it says so and lets the
+# commit through: it is a convenience, CI is still the gate.
+set -uo pipefail
+repo="$(git rev-parse --show-toplevel)"
+
+git diff --cached --name-only --diff-filter=ACMR | grep -q '^home/.config/quickshell/.*\.qml$' || exit 0
+
+if command -v qmllint >/dev/null 2>&1 && command -v qs >/dev/null 2>&1; then
+    exec "$repo/tests/qml-check.sh" lint
+elif command -v podman >/dev/null 2>&1 && podman image exists glasstty-qml 2>/dev/null; then
+    echo "pre-commit: linting the QML in the glasstty-qml container…"
+    exec podman run --rm -v "$repo:/repo:ro,Z" glasstty-qml /repo/tests/qml-check.sh lint
+else
+    echo "pre-commit: QML lint skipped (no qmllint here and no glasstty-qml image)."
+    echo "  podman build -t glasstty-qml -f tests/Containerfile.qml tests"
+    exit 0
+fi

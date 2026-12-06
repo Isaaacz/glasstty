@@ -42,6 +42,19 @@ container; on Fedora, run it the same way with podman, away from your session:
 podman run --rm -v "$PWD:/repo:ro,Z" archlinux:latest bash -c 'pacman -Syu --noconfirm --needed quickshell qt6-declarative qt6-multimedia sway python >/dev/null && /repo/tests/qml-check.sh'
 ```
 
+To catch a syntax error before the commit instead of after the push, there is
+an optional git hook that runs the `lint` half whenever a commit touches a
+`.qml` file. It uses a local qmllint if there is one, otherwise a prebuilt
+podman image, and lets the commit through (with a note) when it has neither:
+
+```bash
+podman build -t glasstty-qml -f tests/Containerfile.qml tests
+```
+
+```bash
+ln -s ../../tests/pre-commit .git/hooks/pre-commit
+```
+
 ## In a virtual machine (done for v1.1)
 
 The installer was run on a fresh **Fedora 45 Cloud** image under QEMU/KVM
