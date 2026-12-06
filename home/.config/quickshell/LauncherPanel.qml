@@ -793,8 +793,8 @@ Item {
 
     // ═══════════════════════ delegados ═══════════════════════
     // The background, the highlight and the "mouse in charge" criterion are
-    // identical in all four, so they live in a base component and each mode only
-    // supplies what goes inside. RowBase publishes `sel` so the content can paint
+    // identical in all four, so they live in LauncherRow.qml and each mode only
+    // supplies what goes inside. LauncherRow publishes `sel` so the content can paint
     // the Enter arrow without looking at the index again.
     // CAREFUL: each mode's content is declared AFTER the MouseArea, with no
     // `default property alias` to a container Item. A default property alias on
@@ -803,354 +803,28 @@ Item {
     // contains itself. The order also matters for the mouse: coming after, the
     // star and bin zones sit ABOVE the row's zone and take its click, which is
     // exactly what is wanted.
-    component RowBase: Rectangle {
-        id: base
-        required property int index
-
-        readonly property bool sel: base.index === list.currentIndex
-        readonly property bool hovered: baseMa.containsMouse
-        signal activated(int button)
-
-        width: list.width
-        height: ShellState.launcherRowH
-        radius: 12
-        color: base.sel ? Colors.accentA(0.20)
-             : (baseMa.containsMouse && root.mouseNav) ? Colors.fill2
-             : "transparent"
-        Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
-
-        MouseArea {
-            id: baseMa
-            anchors.fill: parent
-            hoverEnabled: true
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            cursorShape: Qt.PointingHandCursor
-            // Same criterion on enter and on move: the mouse is only in charge if
-            // the pointer has really moved.
-            onPositionChanged: function (m) {
-                const p = baseMa.mapToItem(null, m.x, m.y);
-                if (root.pointerMoved(p.x, p.y)) { root.mouseNav = true; root.calcSelected = false; list.currentIndex = base.index; }
-            }
-            onEntered: {
-                const p = baseMa.mapToItem(null, baseMa.mouseX, baseMa.mouseY);
-                if (root.pointerMoved(p.x, p.y)) { root.mouseNav = true; root.calcSelected = false; list.currentIndex = base.index; }
-            }
-            onClicked: function (m) { base.activated(m.button); }
-        }
-    }
-
-    // The Enter arrow, the same in all four modes.
-    component EnterMark: Text {
-        text: "󰌑"
-        color: Colors.accentInk
-        font.family: Appearance.font
-        font.pixelSize: Appearance.fsM
-    }
 
     // ─── applications ───
     Component {
         id: appDelegate
-
-        RowBase {
-            id: appRow
-            required property var modelData
-            // the entry, or {} for the instant a row outlives its app (the list
-            // changed under an open launcher): never null to the bindings below
-            readonly property var app: appRow.modelData || ({})
-
-            onActivated: function (button) {
-                if (!appRow.modelData) return;
-                if (button === Qt.RightButton) Launcher.toggleFav(appRow.modelData);
-                else Launcher.launchApp(appRow.modelData);
-            }
-
-            RowLayout {
-                anchors { fill: parent; leftMargin: 12; rightMargin: 14 }
-                spacing: 13
-
-                Image {
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    source: Quickshell.iconPath(appRow.app.icon || "", "application-x-executable")
-                    sourceSize.width: 30
-                    sourceSize.height: 30
-                    fillMode: Image.PreserveAspectFit
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        Layout.fillWidth: true
-                        text: appRow.app.name || ""
-                        color: Colors.label
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsM
-                        font.weight: Font.Medium
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        visible: text.length > 0
-                        text: appRow.app.comment || appRow.app.genericName || ""
-                        color: Colors.label2
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsXS
-                    }
-                }
-
-                // Star: filled if it is already a favourite, hollow only on
-                // hover. That way an ordinary row carries no noise, but the way
-                // to pin it is always one click away.
-                Text {
-                    visible: Launcher.isFav(appRow.modelData) || starMa.containsMouse || appRow.hovered
-                    text: Launcher.isFav(appRow.modelData) ? Icons.star : Icons.starOff
-                    color: Launcher.isFav(appRow.modelData) ? Colors.accent2Ink
-                         : starMa.containsMouse ? Colors.label : Colors.label4
-                    font.family: Appearance.font
-                    font.pixelSize: 14
-                    Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
-
-                    MouseArea {
-                        id: starMa
-                        anchors.fill: parent
-                        anchors.margins: -7      // comfortable click zone without enlarging the icon
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: Launcher.toggleFav(appRow.modelData)
-                    }
-                }
-
-                EnterMark { visible: appRow.sel }
-            }
-        }
+        LauncherAppRow { panel: root; view: list }
     }
 
     // ─── # clipboard ───
     Component {
         id: clipDelegate
-
-        RowBase {
-            id: clipRow
-            required property var modelData
-
-            onActivated: function (button) {
-                // The right one deletes, just as in the applications row the
-                // right one is "this row's secondary action".
-                if (button === Qt.RightButton) { list.currentIndex = clipRow.index; root.deleteCurrent(); }
-                else Launcher.clipCopy(clipRow.modelData);
-            }
-
-            RowLayout {
-                anchors { fill: parent; leftMargin: 10; rightMargin: 14 }
-                spacing: 13
-
-                // The real thumbnail for images; a document icon for text. Both
-                // go in a slot of the SAME size so that the text column always
-                // starts on the same vertical: if each row started wherever it
-                // happened to, the list would be an unreadable zigzag.
-                Rectangle {
-                    Layout.preferredWidth: 46
-                    Layout.preferredHeight: 40
-                    radius: 8
-                    color: clipRow.modelData.image ? "#111111" : "transparent"
-                    clip: true
-
-                    Image {
-                        anchors.fill: parent
-                        visible: clipRow.modelData.image && clipRow.modelData.thumb.length > 0
-                        source: clipRow.modelData.thumb.length > 0 ? "file://" + clipRow.modelData.thumb : ""
-                        // Cropped and not fitted: filling the slot shows the
-                        // CONTENT of the screenshot; fitting it leaves it 12 px
-                        // high surrounded by black and nothing can be made out.
-                        fillMode: Image.PreserveAspectCrop
-                        sourceSize.width: 92
-                        sourceSize.height: 80
-                        asynchronous: true
-                        cache: true
-                    }
-
-                    Text {
-                        anchors.centerIn: parent
-                        visible: !clipRow.modelData.image
-                        text: Icons.textBox
-                        color: Colors.label3
-                        font.family: Appearance.font
-                        font.pixelSize: 20
-                    }
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: clipRow.modelData.label
-                    color: clipRow.modelData.image ? Colors.label2 : Colors.label
-                    // Two lines: what gets copied hardly ever fits in one, and
-                    // with a single line half the list looked like the same
-                    // entry repeated (everything starts with the same paragraph).
-                    maximumLineCount: 2
-                    wrapMode: Text.Wrap
-                    elide: Text.ElideRight
-                    font.family: Appearance.fontUI
-                    font.pixelSize: Appearance.fsS
-                    // Here there ARE two lines, so the air between them is set by
-                    // the scale and not by whichever font happens to be chosen in
-                    // Ajustes (Settings).
-                    lineHeight: Appearance.leading(Appearance.fsS)
-                    lineHeightMode: Text.FixedHeight
-                    font.weight: clipRow.modelData.image ? Font.Normal : Font.Medium
-                }
-
-                // The bin only appears on the highlighted row: it is destructive
-                // and there is no reason for it to be on offer in all fifteen at
-                // once.
-                Text {
-                    visible: clipRow.sel
-                    text: Icons.trash
-                    color: trashMa.containsMouse ? "#ff6b6b" : Colors.label3
-                    font.family: Appearance.font
-                    font.pixelSize: 15
-                    Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
-
-                    MouseArea {
-                        id: trashMa
-                        anchors.fill: parent
-                        anchors.margins: -7
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: { list.currentIndex = clipRow.index; root.deleteCurrent(); }
-                    }
-                }
-
-                EnterMark { visible: clipRow.sel }
-            }
-        }
+        LauncherClipRow { panel: root; view: list }
     }
 
     // ─── > actions ───
     Component {
         id: cmdDelegate
-
-        RowBase {
-            id: cmdRow
-            required property var modelData
-
-            onActivated: Launcher.runAction(cmdRow.modelData)
-
-            RowLayout {
-                anchors { fill: parent; leftMargin: 16; rightMargin: 14 }
-                spacing: 15
-
-                Text {
-                    Layout.preferredWidth: 24
-                    text: cmdRow.modelData.icon
-                    color: cmdRow.sel ? Colors.accentInk : Colors.label2
-                    horizontalAlignment: Text.AlignHCenter
-                    font.family: Appearance.font
-                    font.pixelSize: 18
-                    Behavior on color { ColorAnimation { duration: Appearance.mQuick; easing.type: Easing.OutQuad } }
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        Layout.fillWidth: true
-                        text: cmdRow.modelData.name
-                        color: Colors.label
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsM
-                        font.weight: Font.Medium
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: cmdRow.modelData.desc
-                        color: Colors.label2
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsXS
-                    }
-                }
-
-                EnterMark { visible: cmdRow.sel }
-            }
-        }
+        LauncherActionRow { panel: root; view: list }
     }
 
     // ─── @ windows ───
     Component {
         id: winDelegate
-
-        RowBase {
-            id: winRow
-            required property var modelData
-
-            onActivated: Launcher.focusWindow(winRow.modelData)
-
-            RowLayout {
-                anchors { fill: parent; leftMargin: 12; rightMargin: 14 }
-                spacing: 13
-
-                Image {
-                    Layout.preferredWidth: 28
-                    Layout.preferredHeight: 28
-                    source: Quickshell.iconPath(winRow.modelData.icon, "application-x-executable")
-                    sourceSize.width: 28
-                    sourceSize.height: 28
-                    fillMode: Image.PreserveAspectFit
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        Layout.fillWidth: true
-                        // The title is read from the LIVE toplevel and not from
-                        // the model's copy: switching tabs in the browser has to
-                        // change the row without waiting for the next refresh.
-                        text: (winRow.modelData.tl && winRow.modelData.tl.title)
-                              ? winRow.modelData.tl.title : winRow.modelData.title
-                        color: Colors.label
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsM
-                        font.weight: Font.Medium
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: winRow.modelData.cls
-                        color: Colors.label2
-                        elide: Text.ElideRight
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsXS
-                    }
-                }
-
-                // Which workspace you are going to. It is the only information
-                // the window list has and the compositor's Alt+Tab does not:
-                // jumping from here can switch your workspace, and it is worth
-                // knowing that beforehand.
-                Rectangle {
-                    Layout.preferredWidth: 22
-                    Layout.preferredHeight: 20
-                    radius: 7
-                    color: winRow.modelData.ws === ShellState.activeWs
-                           ? Colors.accentA(0.22)
-                           : Colors.fill3
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: String(winRow.modelData.ws)
-                        color: winRow.modelData.ws === ShellState.activeWs ? Colors.accentInk : Colors.label3
-                        font.family: Appearance.fontUI
-                        font.pixelSize: Appearance.fsXS
-                        font.weight: Font.DemiBold
-                    }
-                }
-
-                EnterMark { visible: winRow.sel }
-            }
-        }
+        LauncherWindowRow { panel: root; view: list }
     }
 }
