@@ -91,8 +91,9 @@ proposta, o risco da mudança e como validar.
   captura do pedaço extraído.
 - Andamento: `NotifList` e `ProfileCard` saíram da Central (1738 → 1353), e
   seis faces saíram do `NotchContent` (1119 → 429): repouso, hover, OSD,
-  pareamento, faixa e notificação. Faltam pedaços do `TopShell` e do
-  `LauncherPanel`.
+  pareamento, faixa e notificação. Do `TopShell` saiu o indicador de áreas
+  de trabalho (`BarWorkspaces`, 1264 → 853), e do `LauncherPanel` as linhas
+  dos quatro modos sobre uma base `LauncherRow` (1152 → 826).
 
 **M3. Um erro de sintaxe em qualquer singleton derruba o shell inteiro**
 - Onde: visto no log ao editar o `Energy.qml`. Um erro de sintaxe derrubou
