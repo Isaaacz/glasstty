@@ -32,7 +32,13 @@ Item {
     property bool notifsOpen: false
     // 0 folded … 1 open, eased: everything in the column slides on it.
     property real notifT: notifsOpen ? 1 : 0
-    Behavior on notifT { NumberAnimation { duration: 380; easing.type: Easing.InOutCubic } }
+    // OutCubic: the list starts moving the instant you click and settles soft.
+    Behavior on notifT { NumberAnimation { duration: 420; easing.type: Easing.OutCubic } }
+    // The two profiles (big, folded; small row, open) never show at once: the
+    // big one is gone in the first 40% of the move, the small one and the list
+    // only arrive in the second half. A plain cross-fade showed both, ghosted.
+    readonly property real foldOut: Math.max(0, 1 - root.notifT / 0.4)
+    readonly property real foldIn: Math.max(0, (root.notifT - 0.5) / 0.5)
     // Which channel the right rail's vertical slider drives.
     property string rail: Brightness.bright >= 0 ? "bright" : "vol"
     onOpenedChanged: if (opened) {
@@ -103,6 +109,33 @@ Item {
         }
         MouseArea { id: pbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     onClicked: { ShellState.closePanel(); Quickshell.execDetached(["qs", "ipc", "call", "exit", "open"]); } }
+    }
+
+    // The launcher for someone who does not know Super+Space yet: it looks
+    // like a search field and opens the launcher in place of the Centre.
+    component SearchPill: Rectangle {
+        implicitHeight: 32
+        radius: 16
+        color: spMa.containsMouse ? Colors.fill2 : Colors.fill3
+        Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
+        Row {
+            anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+            spacing: 8
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: "󰍉"
+                color: Colors.label3
+                font.family: Appearance.font; font.pixelSize: 15
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: I18n.tr("Buscar")
+                color: Colors.label3
+                font.family: Appearance.fontUI; font.pixelSize: Appearance.fsS
+            }
+        }
+        MouseArea { id: spMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                    onClicked: ShellState.togglePanel("launcher") }
     }
 
     component QuickToggle: Rectangle {
@@ -227,20 +260,21 @@ Item {
                 // shrinks away as the list grows in (see the list's twin cap)
                 Layout.maximumHeight: rcol.height * (1 - root.notifT)
                 visible: root.notifT < 0.999
-                opacity: 1 - root.notifT
+                opacity: root.foldOut
                 fullName: profile.fullName
                 user: profile.user
                 distro: profile.distro
                 avatar: profile.avatar
                 opened: root.opened
                 fold: root.notifT
-                PowerButton { anchors { top: parent.top; right: parent.right } }
+                PowerButton { id: powerBtn; anchors { top: parent.top; right: parent.right } }
+                SearchPill { anchors { top: parent.top; left: parent.left; right: powerBtn.left; rightMargin: 8 } }
             }
 
             RowLayout {
                 id: profile
                 visible: root.notifT > 0.001
-                opacity: root.notifT
+                opacity: root.foldIn
                 Layout.fillWidth: true
                 Layout.preferredHeight: 40 * root.notifT
                 Layout.bottomMargin: 4 * root.notifT
@@ -510,7 +544,7 @@ Item {
                 Layout.fillHeight: true
                 Layout.maximumHeight: rcol.height * root.notifT
                 visible: root.notifT > 0.001
-                opacity: root.notifT
+                opacity: root.foldIn
             }
 
             Text {

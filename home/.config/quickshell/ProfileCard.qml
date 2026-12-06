@@ -39,12 +39,22 @@ Item {
         }
     }
 
+    // Room left at the top for the search field and the power button that
+    // the Centre puts over this card, so the greeting does not sit under them.
+    property int topInset: 40
+
+    // Centred in what is left below the inset while there is room; as the
+    // notifications open and the card shrinks, it is pushed up and clipped
+    // from the top edge instead of drifting about the centre.
     ColumnLayout {
         id: bigProfile
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: bigBox.topInset + Math.max(0, (bigBox.height - bigBox.topInset - bigProfile.implicitHeight) / 2)
+           - 24 * bigBox.fold
         width: parent.width
         spacing: 3
-        scale: 1 - 0.12 * bigBox.fold
+        transformOrigin: Item.Top
+        scale: 1 - 0.08 * bigBox.fold
         Text {
             Layout.fillWidth: true
             Layout.bottomMargin: 8
@@ -57,10 +67,10 @@ Item {
         }
         ClippingRectangle {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 124
-            Layout.preferredHeight: 124
-            Layout.bottomMargin: 12
-            radius: 62
+            Layout.preferredWidth: 116
+            Layout.preferredHeight: 116
+            Layout.bottomMargin: 10
+            radius: 58
             color: Colors.fill3
             border.width: 2
             border.color: Colors.accentA(0.55)

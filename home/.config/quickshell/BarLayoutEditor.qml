@@ -12,7 +12,7 @@ ColumnLayout {
     id: ed
     spacing: 8
 
-    readonly property var allKeys: ["logo", "search", "workspaces", "app", "date", "game", "devices", "battery"]
+    readonly property var allKeys: ["logo", "workspaces", "app", "date", "game", "devices", "battery"]
     readonly property var v: AppearanceDraft.v
 
     function flagOf(k) {
@@ -26,7 +26,6 @@ ColumnLayout {
     function info(k) {
         switch (k) {
         case "logo": return { icon: Icons.arch, label: I18n.tr("Logo") };
-        case "search": return { icon: "󰍉", label: I18n.tr("Buscar") };
         case "workspaces": return { icon: "󰍹", label: I18n.tr("Escritorios") };
         case "app": return { icon: "󰣆", label: I18n.tr("Nombre de la app") };
         case "date": return { icon: "󰃭", label: I18n.tr("Fecha") };

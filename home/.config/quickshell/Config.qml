@@ -66,7 +66,7 @@ Singleton {
     // The bar (Settings › Appearance › Bar): the workspace indicator's style
     // ("dots" = the fluid | "numbers" | "roman" | "pills" | "icons") and which
     // modules sit on the left and on the right, in order. Keys: "logo",
-    // "search", "workspaces", "app", "date", "game", "devices", "battery"; a module in neither list
+    // "workspaces", "app", "date", "game", "devices", "battery"; a module in neither list
     // is not shown. The centre belongs to the notch.
     property alias wsStyle: opts.wsStyle
     property alias barLeft: opts.barLeft
@@ -482,7 +482,7 @@ Singleton {
             lockDatePill: false,
             notifStyle: "drops",
             wsStyle: "dots",
-            barLeft: ["logo", "search", "workspaces", "app"],
+            barLeft: ["logo", "workspaces", "app"],
             barRight: ["game", "devices", "battery"],
             notifSeconds: 4.2,
             dropHeight: 58,
@@ -545,7 +545,7 @@ Singleton {
             property int islandGap: 4
             property string notifStyle: "drops"
             property string wsStyle: "dots"
-            property var barLeft: ["logo", "search", "workspaces", "app"]
+            property var barLeft: ["logo", "workspaces", "app"]
             property var barRight: ["game", "devices", "battery"]
             property real notifSeconds: 4.2
             property int dropHeight: 58
