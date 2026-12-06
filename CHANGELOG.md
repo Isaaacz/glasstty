@@ -81,6 +81,14 @@
 - ShellState was split into singletons (launcher, media, audio, system,
   network, notifications, Bluetooth pairing…), with no change in behaviour.
 - `quickshell-rice.json` is your own file, not the repo's (see the heads-up).
+- The biggest QML files were split, one piece per commit and with no change
+  in behaviour: the Control Centre's notification list and profile card, six
+  notch faces, the bar's workspace indicator and the launcher's rows. The
+  notch's faces (size, keyboard, how long a notice stays) now live in one
+  table in ShellState. Details in [docs/AUDITORIA.md](docs/AUDITORIA.md).
+- System numbers (CPU, memory, disk, temperature) are sampled every 6 s
+  while nothing shows them, instead of every 1.5 s; battery and charger are
+  still read every 1.5 s.
 
 **Fixed**
 - Open GTK apps recolour with the wallpaper when the GTK theme setting is
@@ -89,6 +97,12 @@
   silently broke idle dimming and locking.
 - Mirroring no longer hides X11 windows (Steam): the external screen is moved
   within X11's coordinate range.
+- The music accent follows Spotify's covers again: remote covers are
+  downloaded to the cache before their colour is read (this also silences the
+  "No file name specified" warning).
+- Notification rows and launcher rows no longer throw when their item
+  disappears while they are on screen.
+- Every visible string is translated (pt and en), and CI checks it.
 
 **Removed**
 - The installer no longer links `quickshell-rice.json` from the repo.
@@ -101,11 +115,18 @@
   rolls back and comes back, following docs/UPDATING.md, and checks your
   settings survive every step. It found that the pull was refused after the
   old heads-up alone; the heads-up now has the missing step.
+- `home/.config/quickshell/tools/i18n-check.py` (CI) fails on untranslated or unused strings.
+- An optional pre-commit hook lints the QML before a commit
+  (`tests/pre-commit`; see [docs/TESTING.md](docs/TESTING.md)).
 
 **Known issues**
 - The lock screen's card and photo, music and battery do not reach the login.
 - MangoHud as a launch option can break a rare game; put its appid in the
   script's `SKIP` list or give the game a launch option of your own.
+- The mixer names a Windows game (Wine/Proton) after the Steam game that is
+  running; two such games playing sound at once both get that name.
+- 2.4 GHz receivers that do not report a battery (many gaming mice) show no
+  battery in the bar.
 
 ## v1.1.0 — 2026-11-23
 

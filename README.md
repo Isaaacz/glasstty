@@ -40,7 +40,7 @@ VS Code, the login and the lock screen. No app has to be reopened.
 ## Features
 
 - **Notch shell (Quickshell):** clock, media with a cava visualiser, notifications, OSDs, launcher (`Ctrl+Space`), workspace map.
-- **Control Centre (`Super+D`):** quick toggles (incl. one that makes every window opaque), player, calendar, your profile with the notifications folded under it, a wallpaper grid, system gauges, colours and a page to save and switch whole looks ("rices").
+- **Control Centre (`Super+D`):** quick toggles (incl. one that makes every window opaque), player, calendar, your profile with the notifications folded under it, a wallpaper grid, system gauges, colours, a sound mixer (each app's volume and the output; a second click on the volume knob) and a page to save and switch whole looks ("rices").
 - **Palettes per wallpaper:** each wallpaper offers several palettes (vivid, soft, from one part of the picture, complementary, light…); click any colour to change it. The choice is remembered for that wallpaper.
 - **Glass:** every window is slightly translucent with the wallpaper blurred behind it; the terminal and GTK apps use real translucent backgrounds with sharp text. Steam games open fullscreen and stay fully opaque.
 - **Live theming:** pywal palette pushed to GTK 3/4 (incl. libadwaita), Qt, kitty, Spotify (Catppuccin layout via spicetify), VS Code and the folder icons, all without restarting apps.
@@ -210,6 +210,8 @@ VS Code theming.
   of its own yet.
 - Spotify theming needs the Spotify **Flatpak installed for your user** and
   [spicetify](https://spicetify.app) (see [docs/DETALHES.md](docs/DETALHES.md)).
+- Device batteries in the bar need the device to report one: many 2.4 GHz
+  gaming mice (their USB receiver) do not.
 - The installer has not been tried on an account with a heavily customised
   GNOME yet ([docs/TESTING.md](docs/TESTING.md) has the steps).
 
