@@ -559,6 +559,7 @@ var en = {
     "Retardo del hover": "Hover delay",
     "Revisa el perfil empresarial": "Check the enterprise profile",
     "Ningún programa está reproduciendo sonido": "No app is playing sound",
+    "Buscar": "Search",
     "Salida": "Output",
     "Salir": "Log out",
     "Salud": "Health",

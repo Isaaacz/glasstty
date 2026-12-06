@@ -547,6 +547,7 @@ var pt = {
     "Retardo del hover": "Atraso ao passar o mouse",
     "Revisa el perfil empresarial": "Revise o perfil empresarial",
     "Ningún programa está reproduciendo sonido": "Nenhum app está tocando som",
+    "Buscar": "Buscar",
     "Salida": "Saída",
     "Salir": "Sair",
     "Salud": "Saúde",

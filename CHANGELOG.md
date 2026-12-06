@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Added**
+- A search icon on the bar opens the launcher (the word "Search" shows on
+  hover; right-click goes to the actions), for anyone who does not know the
+  shortcuts. It can be moved or hidden in Appearance › Bar. Existing setups
+  keep their bar as it is: drag it in from there.
+
 **Changed**
 - The launcher moved from `Ctrl+Space` to `Super+Space`: games use
   `Ctrl+Space` (crouch + jump) and it opened the launcher mid-game.

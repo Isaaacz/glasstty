@@ -420,6 +420,20 @@ Scope {
                         BarSlot { barH: root.barH }
                     }
 
+                    // Search: the launcher for someone who does not know
+                    // Super+Space yet. The word shows up on hover; right-click
+                    // goes straight to the actions (> mode).
+                    BarItem {
+                        id: searchItem
+                        parent: win.slotFor("search")
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: win.shows("search")
+                        icon: "󰍉"
+                        label: searchItem.hovered ? I18n.tr("Buscar") : ""
+                        onClicked: ShellState.togglePanel("launcher")
+                        onRightClicked: Launcher.openLauncher("cmd")
+                    }
+
                     BarItem {
                         parent: win.slotFor("logo")
                         anchors.verticalCenter: parent.verticalCenter
