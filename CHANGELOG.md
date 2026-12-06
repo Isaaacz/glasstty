@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+**Changed**
+- The launcher moved from `Ctrl+Space` to `Super+Space`: games use
+  `Ctrl+Space` (crouch + jump) and it opened the launcher mid-game.
+
+**Fixed**
+- The bar no longer stays hidden after leaving a fullscreen game (focus on
+  another window, or the game closed): the fullscreen state is checked
+  against the window niri has focused.
+
 ## v1.2.0 — 2026-12-06
 
 **Heads-up before you pull**

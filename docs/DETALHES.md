@@ -37,7 +37,7 @@ A página **Ajustes > Atalhos** (`Super+K`) lê o bloco `binds` do `config.kdl` 
 
 ## Atalhos principais
 
-`Super+D` central de controle · `Ctrl+Space` launcher · `Super+,` ajustes · `Super+K` todos os atalhos · `Super+Tab` mapa de áreas · `Super+Shift+Tab` overview do niri · `Super+T` kitty · `Super+E` arquivos · `Super+W` wallpapers · `Super+C` fecha a janela · `Super+V` flutuante · `Super+F` / `Super+Shift+F` maximiza até as bordas / tela cheia · `Super+J` largura da coluna · `Super+Shift+setas` muda a janela de lugar · `Super+Alt+←/→` empilha ou separa janelas · `Super+1..0` áreas de trabalho · `Super+L` bloqueia · `Super+Shift+E` tela de saída · `Super+Shift+S` / `Print` captura de tela · `Super+Shift+/` lista de atalhos do niri.
+`Super+D` central de controle · `Super+Space` launcher · `Super+,` ajustes · `Super+K` todos os atalhos · `Super+Tab` mapa de áreas · `Super+Shift+Tab` overview do niri · `Super+T` kitty · `Super+E` arquivos · `Super+W` wallpapers · `Super+C` fecha a janela · `Super+V` flutuante · `Super+F` / `Super+Shift+F` maximiza até as bordas / tela cheia · `Super+J` largura da coluna · `Super+Shift+setas` muda a janela de lugar · `Super+Alt+←/→` empilha ou separa janelas · `Super+1..0` áreas de trabalho · `Super+L` bloqueia · `Super+Shift+E` tela de saída · `Super+Shift+S` / `Print` captura de tela · `Super+Shift+/` lista de atalhos do niri.
 
 A lista completa e sempre atual é a de **Ajustes > Atalhos** (`Super+K`), lida do `config.kdl`; esta e a do README são resumos.
 

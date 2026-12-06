@@ -259,13 +259,16 @@ overview {
 // allow-inhibiting=false on every Super bind: X11 games (Xwayland) grab the
 // keyboard, which niri treats as "inhibit shortcuts", and Super+D / Super+F
 // stopped working inside games. No game needs Super, so these always win;
-// binds without Super (Ctrl+Space, Alt+F4, Print) can still be inhibited.
+// binds without Super (Alt+F4, Print) can still be inhibited.
+// The launcher is on Super+Space, not Ctrl+Space: games use Ctrl+Space
+// (crouch + jump), and not every game grabs the keyboard, so Ctrl+Space
+// opened the launcher mid-game and the game never got the keys.
 binds {
     Mod+Shift+Slash allow-inhibiting=false { show-hotkey-overlay; }
 
     // ── the shell (Hyprland: hl.dsp.global("quickshell:…")) ──
     Mod+D            allow-inhibiting=false hotkey-overlay-title="Central de controle" { spawn "qs" "ipc" "call" "notch" "control"; }
-    Ctrl+Space       hotkey-overlay-title="Launcher" { spawn "qs" "ipc" "call" "notch" "launcher"; }
+    Mod+Space        allow-inhibiting=false hotkey-overlay-title="Launcher" { spawn "qs" "ipc" "call" "notch" "launcher"; }
     Mod+Comma        allow-inhibiting=false hotkey-overlay-title="Ajustes" { spawn "qs" "ipc" "call" "notch" "settings"; }
     Mod+Shift+G      allow-inhibiting=false hotkey-overlay-title="Desempenho sobre o jogo" { spawn "qs" "ipc" "call" "gamemode" "overlay"; }
     Mod+P            allow-inhibiting=false hotkey-overlay-title="Telas (notebook · estender · espelhar · TV)" { spawn "qs" "ipc" "call" "notch" "display"; }
