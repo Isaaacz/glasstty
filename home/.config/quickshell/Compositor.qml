@@ -41,6 +41,13 @@ Singleton {
 
     // ═══════════════════════════ the model ═════════════════════════
     readonly property var toplevels: root._nWinList
+    // The app id of the window niri has focused ("" on an empty workspace, or
+    // off niri). ShellState checks the fullscreen state against it.
+    readonly property string focusedAppId: {
+        const l = root.toplevels || [];
+        for (let i = 0; i < l.length; i++) if (l[i] && l[i].focused) return l[i].appId;
+        return "";
+    }
     // niri always keeps one empty workspace at the end of every output, and
     // in-between empties linger until left. The dots and the overview only
     // want workspaces that hold windows or are shown, so they are filtered

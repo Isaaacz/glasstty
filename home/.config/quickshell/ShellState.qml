@@ -397,7 +397,14 @@ Singleton {
 
     // ═══════════════════════ active window ════════════════════════
     readonly property var activeToplevel: ToplevelManager.activeToplevel
-    readonly property bool fullscreen: activeToplevel ? activeToplevel.fullscreen : false
+    // The bar steps aside for fullscreen, so a stale answer here leaves the
+    // desktop without a bar. ToplevelManager.activeToplevel can stay on a
+    // fullscreen game after focus moved on (seen with Proton games: Discord
+    // focused, or Steam after the game closed, and the bar stayed hidden until
+    // the shell restarted). On niri, the fullscreen toplevel must also be the
+    // window niri says is focused.
+    readonly property bool fullscreen: !!activeToplevel && activeToplevel.fullscreen
+        && (!Compositor.isNiri || activeToplevel.appId === Compositor.focusedAppId)
     readonly property string appName: {
         if (!activeToplevel || !activeToplevel.appId) return "";
         const a = String(activeToplevel.appId).split(".").pop();
