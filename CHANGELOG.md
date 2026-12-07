@@ -13,6 +13,10 @@
   `Ctrl+Space` (crouch + jump) and it opened the launcher mid-game.
 
 **Fixed**
+- Running out of memory no longer blacks out the wallpaper: apps opened from
+  the launcher and the wallpaper (swaybg) each get a systemd scope of their
+  own, so when the OOM killer takes one app, systemd no longer stops the
+  shell's whole scope with everything that was started from it.
 - The bar no longer stays hidden after leaving a fullscreen game (focus on
   another window, or the game closed): the fullscreen state is checked
   against the window niri has focused.

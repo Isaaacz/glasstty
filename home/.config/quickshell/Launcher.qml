@@ -581,8 +581,22 @@ Singleton {
             if (Config.learnLauncher) LauncherUsage.record(app.id);
             return;
         }
-        app.execute();
+        root.runApp(app);
         if (Config.learnLauncher) LauncherUsage.record(app.id);
+    }
+    // Each app in a systemd scope of its own. app.execute() starts it as a
+    // child of Quickshell, inside Quickshell's scope: when the OOM killer then
+    // took one app (seen with Brave, 2026-12-06), systemd stopped that whole
+    // scope -- the shell, the wallpaper, every other app opened from here.
+    // Falls back to a plain start without systemd-run, and terminal apps keep
+    // execute(), which knows how to wrap them in a terminal.
+    function runApp(app) {
+        const cmd = app.command || [];
+        if (app.runInTerminal || cmd.length === 0) { app.execute(); return; }
+        Quickshell.execDetached({
+            command: ["sh", "-c", 'if command -v systemd-run >/dev/null 2>&1; then exec systemd-run --user --scope --collect -q -- "$@"; else exec "$@"; fi', "sh"].concat(cmd),
+            workingDirectory: app.workingDirectory || ShellState.home
+        });
     }
 
     // ════════════════════════ launcher favourites ═════════════════════════

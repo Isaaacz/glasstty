@@ -33,7 +33,12 @@ if [ ! -x /usr/bin/awww-daemon ] && ! command -v awww-daemon >/dev/null 2>&1; th
     last="$(readlink -f "$HOME/.cache/wal/current-wallpaper" 2>/dev/null)"
     [ -f "$last" ] || last="$(cat "$HOME/.cache/wal/wal" 2>/dev/null)"
     if [ -f "$last" ] && ! /usr/bin/pgrep -u "$uid" -x swaybg >/dev/null 2>&1; then
-        setsid -f swaybg -m fill -i "$last" >/dev/null 2>&1
+        # A scope of its own (see wallpaper-set.sh) when systemd is there.
+        if command -v systemd-run >/dev/null 2>&1; then
+            setsid -f systemd-run --user --scope --collect -q -- swaybg -m fill -i "$last" >/dev/null 2>&1
+        else
+            setsid -f swaybg -m fill -i "$last" >/dev/null 2>&1
+        fi
     fi
     exit 0
 fi

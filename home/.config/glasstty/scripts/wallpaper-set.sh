@@ -24,7 +24,15 @@ else
     command -v swaybg >/dev/null 2>&1 || exit 1
     uid="$(id -u)"
     old="$(pgrep -u "$uid" -x swaybg)"
-    setsid -f swaybg -m fill -i "$img" >/dev/null 2>&1 9>&- 8>&- 7>&-
+    # In a systemd scope of its own: started from the shell it would land in
+    # Quickshell's scope, and when the OOM killer took any app in there (a
+    # browser opened from the launcher) systemd stopped the whole scope and
+    # the wallpaper went black.
+    if command -v systemd-run >/dev/null 2>&1; then
+        setsid -f systemd-run --user --scope --collect -q -- swaybg -m fill -i "$img" >/dev/null 2>&1 9>&- 8>&- 7>&-
+    else
+        setsid -f swaybg -m fill -i "$img" >/dev/null 2>&1 9>&- 8>&- 7>&-
+    fi
     # Decoding a 4K JPEG and mapping the layer takes ~0.2-0.3 s.
     sleep 0.35
     [ -n "$old" ] && kill $old 2>/dev/null
