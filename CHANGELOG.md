@@ -13,6 +13,9 @@
   `Ctrl+Space` (crouch + jump) and it opened the launcher mid-game.
 
 **Fixed**
+- The brightness button no longer vanishes from the Control Centre's right
+  rail when you pick the volume or the microphone; it stays on top, lit
+  while the slider drives the brightness.
 - Running out of memory no longer blacks out the wallpaper: apps opened from
   the launcher and the wallpaper (swaybg) each get a systemd scope of their
   own, so when the OOM killer takes one app, systemd no longer stops the

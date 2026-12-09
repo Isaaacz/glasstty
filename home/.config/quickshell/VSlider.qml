@@ -6,6 +6,7 @@ Item {
     property real value: 0             // 0..100
     property string icon: ""
     property color accent: Colors.accent
+    property bool iconActive: true     // lit when the slider drives the icon's channel
     signal moved(real v)
     signal iconClicked()
 
@@ -15,15 +16,17 @@ Item {
         id: iconBox
         width: 38; height: 38; radius: 12
         anchors.horizontalCenter: parent.horizontalCenter
-        color: Qt.rgba(sl.accent.r, sl.accent.g, sl.accent.b, 0.22)
+        color: sl.iconActive ? Qt.rgba(sl.accent.r, sl.accent.g, sl.accent.b, 0.22)
+             : iconMa.containsMouse ? Colors.fill2 : Colors.fill3
+        Behavior on color { ColorAnimation { duration: Appearance.mQuick } }
         Text {
             anchors.centerIn: parent
             text: sl.icon
-            color: Colors.label
+            color: sl.iconActive ? Colors.label : Colors.label3
             font.family: Appearance.font
             font.pixelSize: 16
         }
-        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: sl.iconClicked() }
+        MouseArea { id: iconMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: sl.iconClicked() }
     }
 
     Rectangle {

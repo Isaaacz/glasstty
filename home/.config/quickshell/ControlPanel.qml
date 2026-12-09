@@ -1345,15 +1345,19 @@ Item {
             Layout.preferredWidth: 44
             spacing: 10
             // ONE vertical slider for the active channel: brightness, volume or
-            // microphone. A click on a knob makes it the active one (a second
-            // click mutes it); a click on the slider's icon goes back to brightness.
+            // microphone. A click on a knob makes it the active one; the icon on
+            // top is the brightness button and stays put (it used to turn into
+            // the volume or mic icon, so brightness vanished from the rail),
+            // lit while the slider drives the brightness.
             VSlider {
                 Layout.fillHeight: true
                 Layout.alignment: Qt.AlignHCenter
                 readonly property bool micOk: root.mic !== null && root.mic.audio !== null
-                icon: root.rail === "vol" ? (Audio.muted ? Icons.volMute : Icons.volHigh)
+                readonly property bool hasBright: Brightness.bright >= 0
+                icon: hasBright ? Icons.brightness
                     : root.rail === "mic" ? ((micOk && root.mic.audio.muted) ? "󰍭" : "󰍬")
-                    : Icons.brightness
+                    : (Audio.muted ? Icons.volMute : Icons.volHigh)
+                iconActive: !hasBright || root.rail === "bright"
                 value: root.rail === "vol" ? Audio.vol
                      : root.rail === "mic" ? (micOk ? Math.round(root.mic.audio.volume * 100) : 0)
                      : Math.max(0, Brightness.bright)
