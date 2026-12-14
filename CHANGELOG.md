@@ -13,6 +13,9 @@
   `Ctrl+Space` (crouch + jump) and it opened the launcher mid-game.
 
 **Fixed**
+- Unplugging the TV while mirroring no longer leaves the mirror window on
+  the laptop mirroring itself: with one screen left, the mirror is stopped
+  and the laptop goes back to normal (also checked when the shell starts).
 - The brightness button no longer vanishes from the Control Centre's right
   rail when you pick the volume or the microphone; it stays on top, lit
   while the slider drives the brightness.

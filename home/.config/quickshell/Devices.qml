@@ -129,4 +129,20 @@ Singleton {
             root.announce(info.icon, info.name, false, null);
         }
     }
+
+    // ── a screen unplugged while mirroring ──
+    // The mirror is a wl-mirror window fullscreen on the TV. Pull the TV out and
+    // niri moves that window to the laptop, where it mirrors the laptop into
+    // itself: a tunnel of copies on a workspace (2026-12-14). With one screen
+    // left there is nothing to mirror to, so displaymode.sh puts the laptop
+    // back on its own (it stops wl-mirror and turns the panel on). Also checked
+    // at start, for a mirror left over from before a shell restart.
+    readonly property int screenCount: Quickshell.screens.length
+    function dropStrayMirror() {
+        if (root.screenCount !== 1) return;
+        Quickshell.execDetached(["sh", "-c", 'pgrep -x wl-mirror >/dev/null && exec "$1" internal', "sh",
+            ShellState.home + "/.config/quickshell/scripts/displaymode.sh"]);
+    }
+    onScreenCountChanged: root.dropStrayMirror()
+    Component.onCompleted: root.dropStrayMirror()
 }
